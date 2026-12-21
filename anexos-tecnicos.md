@@ -4,6 +4,8 @@ Material de soporte del artículo. Para la matriz completa por `archivo:línea`,
 `matriz-seguridad.md`. Aquí: metodología, PoC censuradas, resultados por plataforma/navegador,
 comportamiento del navegador, limitaciones y trabajo futuro.
 
+La sección 6.2.3 del artículo y el inventario en `evidencias/visores-opacos.md` recogen las revisiones posteriores del visor. Las tablas de este anexo mantienen las versiones del experimento original.
+
 ## A. Metodología
 
 1. **Verificación de código (estática).** Barrido de solo lectura de los 10 repositorios contra su

@@ -357,14 +357,19 @@ motivo dos veces:
   `lab/omeka-s-exelearning/`, `./install-omeka-module.sh`, activar el módulo en
   `http://localhost:8081/admin/module` y fijar su modo seguro/legacy, exactamente como ya hace
   `install-plugin.sh` para Moodle.
-- **`nextcloud/secure` y `nextcloud/legacy`**: aquí sí falta la integración, no solo el
-  *fetch*: no hay ninguna app eXeLearning para Nextcloud citada en ningún sitio de este
-  documento (a diferencia de Omeka S y WordPress, no hay *commit* fijado en la tabla de la
-  sección 2 ni evidencia previa) — es la única de las cuatro plataformas para la que este plan
-  construyó un adaptador (`poc/probe/src/hosts/nextcloud.js`, con demos reales y reversibles)
-  sin que exista todavía un sitio donde ejercitarlo. Se comprobó a mano contra la instancia viva
-  de este laboratorio (login de administrador real, `:8082`): las apps instaladas (`text`,
-  `viewer`, `files_pdfviewer`; `occ app:list`) previsualizan un `.html` subido como texto plano o
-  como imagen, sin ejecutar su `<script>` — no hay ninguna vía nativa de incrustarlo same-origin
-  ni en origen opaco. En cuanto exista una integración publicada, `URL_NC_SECURE`/`URL_NC_LEGACY`
-  son las únicas variables que hace falta añadir.
+- **`nextcloud/secure` y `nextcloud/legacy`** quedaron sin medir en el laboratorio original.
+  En aquel ensayo, las aplicaciones instaladas (`text`, `viewer`, `files_pdfviewer`) mostraron
+  el HTML de prueba como texto o imagen. La instancia carecía de la integración de eXeLearning.
+  Por tanto, las dos entradas del entorno de laboratorio (`URL_NC_SECURE` y `URL_NC_LEGACY`)
+  siguen sin resultados para esa versión.
+  El [borrador posterior de Nextcloud](https://github.com/ateeducacion/nextcloud-exelearning/pull/1)
+  tiene su propia integración de eXeLearning. Para compararlo con la matriz original habría que
+  documentar la versión instalada, las vistas disponibles y las mediciones de cada una.
+
+## Seguimiento de los visores
+
+El [inventario del 21 de diciembre de 2026](evidencias/visores-opacos.md) identifica los
+commits, los trabajos de navegador y el criterio de reproducción de la sección 6.2.3.
+Los registros proceden de los borradores de las integraciones. Las pruebas del lector
+utilizan una página local y consultan a los proveedores de vídeo en directo. El resultado
+de esos servicios puede cambiar entre ejecuciones.

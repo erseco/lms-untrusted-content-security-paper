@@ -27,6 +27,7 @@ eXeLearning). Incluye el artículo (ES + EN), una matriz comparativa con citas `
 |---|---|
 | [`seguridad-html-js-recursos-educativos.md`](seguridad-html-js-recursos-educativos.md) | **Artículo** (español, estructura IMRyD) |
 | [`security-html-js-educational-resources.en.md`](security-html-js-educational-resources.en.md) | Versión en inglés |
+| [Visores de origen opaco](evidencias/visores-opacos.md) | Seguimiento del 21 de diciembre de 2026 con las revisiones, pruebas del lector y límites de la evidencia (§6.2.3) |
 | [`matriz-seguridad.md`](matriz-seguridad.md) | Matriz comparativa por plataforma (citas `archivo:línea`) + mitigaciones |
 | [`anexos-tecnicos.md`](anexos-tecnicos.md) | Anexos: metodología, sonda *censurada*, resultados por plataforma/navegador |
 | `references.bib` + `ieee.csl` | Referencias (BibTeX) + estilo IEEE |
@@ -68,6 +69,8 @@ El PDF se genera en `pdf/` y el DOCX en `docx/`; ambos son artefactos locales no
   pendientes; no se publican el *payload* ni los paquetes reutilizables.
 - **eXeLearning (Moodle/WordPress/Omeka S)**: **modo seguro de origen opaco implementado** en las integraciones mantenidas (modificación de código, adopción *upstream* pendiente; sandbox sin
   `allow-same-origin` + CSP + puente `postMessage` validado); `legacy` reabre el mismo origen.
+
+**Seguimiento de eXeLearning.** La sección 6.2.3 recoge el trabajo posterior en el editor, eXeViewer y once integraciones. El [inventario](evidencias/visores-opacos.md) separa las pruebas del lector de las validaciones dentro de cada plataforma. Las mediciones originales mantienen sus versiones de referencia.
 
 ## Diagrama
 
