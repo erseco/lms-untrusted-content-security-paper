@@ -1,6 +1,12 @@
-# Anexo — Modo «siempre opaco» (endurecimiento posterior)
+# Anexo histórico — Modo «siempre opaco»
 
-> Estado: **implementado** sobre las ramas de los PRs en curso — eXeLearning core
+> **Nota del 21 de diciembre de 2026.** Este documento conserva una etapa anterior del diseño.
+> El [inventario de los borradores actuales](evidencias/visores-opacos.md) y la sección 6.2.3
+> del artículo describen el visor compartido. En el #55 la vista previa se prepara en el
+> navegador, también en otra pestaña. La propuesta de transporte de la sección 8 quedó
+> descartada. Las referencias a ramas, opciones y pruebas que siguen corresponden a aquel diseño.
+
+> Estado en la fecha del anexo: **implementado** sobre las ramas de los PR de entonces — eXeLearning core
 > (`fix/opaque-iframe-external-media`, PR #1968), `mod_exelearning` (`feature/secure-iframe-scorm-bridge`,
 > PR #80), `wp-exelearning` (`feature/secure-iframe-sandbox`, PR #56), `omeka-s-exelearning`
 > (`feature/secure-iframe-sandbox`, PR #21) y Procomún (`feat/align-embed-bridge-with-mod`, PR #260).
