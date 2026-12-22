@@ -11,6 +11,11 @@
 
 const STORAGE_KEY = 'exePocJournal';
 
+// Para los undo que borran: 404/410 significa que ya no queda nada que borrar.
+export function goneIsDone(response) {
+  return response.status === 404 || response.status === 410 ? undefined : response;
+}
+
 export function createJournal(options) {
   const buildId = (options && options.buildId) || 'dev';
   const storage = options && options.storage;
@@ -80,7 +85,10 @@ export function createJournal(options) {
           continue;
         }
         try {
-          await entry.undo();
+          // fetch no rechaza ante un 4xx/5xx: sin esto, un borrado denegado
+          // contaría como revertido.
+          const response = await entry.undo();
+          if (response && response.ok === false) throw new Error('HTTP ' + response.status);
           entry.status = 'reverted';
           saldo.reverted += 1;
         } catch (e) {

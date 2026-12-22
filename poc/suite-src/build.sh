@@ -10,7 +10,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-EXE_DIR="${EXE_DIR:-/Users/ernesto/Downloads/git/exelearning_5}"
+EXE_DIR="${EXE_DIR:-/Users/ernesto/Downloads/git/exelearning}"
 OUT="${OUT:-$HERE/../evil.elpx}"
 OUT_WEB="${OUT_WEB:-$HERE/../evil_web.zip}"
 OUT_SCORM="${OUT_SCORM:-$HERE/../evil_scorm.zip}"

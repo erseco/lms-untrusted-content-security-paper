@@ -405,8 +405,8 @@ instálalo si tu Python no lo trae), **bash**, y sobre todo **un checkout local 
 real de eXeLearning** — es esta CLI, no `exelib.py`, quien emite el `.elpx` final
 (tema, iDevices, navegación y HTML exportado); el `.elp` que produce `exelib.py` es solo
 un intermedio que la CLI reimporta. Por defecto `build.sh` busca esa CLI en
-`EXE_DIR=/Users/ernesto/Downloads/git/exelearning_5` (una ruta local del autor, no
-distribuida en este repositorio); apunta `EXE_DIR=/ruta/a/tu/checkout/exelearning_5` al
+`EXE_DIR=/Users/ernesto/Downloads/git/exelearning` (una ruta local del autor, no
+distribuida en este repositorio); apunta `EXE_DIR=/ruta/a/tu/checkout/exelearning` al
 tuyo. `verify.py` en cambio solo necesita la biblioteca estándar de Python 3 y el
 `.elpx` ya construido — no toca la CLI ni la sonda.
 

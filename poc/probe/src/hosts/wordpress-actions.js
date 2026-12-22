@@ -7,6 +7,7 @@
  */
 
 import { AVATAR_DATA_URI, avatarPng } from './avatar.js';
+import { goneIsDone } from '../core/journal.js';
 
 // Nonce REST: en páginas de wp-admin suele existir wpApiSettings.nonce, o un
 // input[name=_wpnonce]. Cualquier acceso cross-origin lanza y devolvemos null.
@@ -101,7 +102,7 @@ export function photo(ctx, journal, cb) {
                 host: 'wordpress', kind: 'media', label: 'Adjunto ' + j.id, id: String(j.id),
                 previous: null,
                 undo: () => ctx.fetchSameOrigin(root + 'wp/v2/media/' + j.id + '?force=true',
-                  { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }).then(() => undefined),
+                  { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }).then(goneIsDone),
               });
               res.mediaUpload = 'ok id=' + j.id + ' ' + (j.source_url || '');
             } else {
@@ -153,7 +154,7 @@ export function createContent(ctx, journal, cb) {
               host: 'wordpress', kind: kind, label: title, id: String(j.id),
               previous: null,
               undo: () => ctx.fetchSameOrigin(root + 'wp/v2/' + endpoint + '/' + j.id,
-                { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }).then(() => undefined),
+                { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }).then(goneIsDone),
             });
             return '#' + j.id;
           }); });

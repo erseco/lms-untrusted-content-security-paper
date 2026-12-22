@@ -166,6 +166,28 @@ export function demoBlock(doc, demo, scene, state) {
   return card;
 }
 
+function revertButton(doc, journal, state) {
+  const revert = el(doc, 'button', 'Revertir todo',
+    'padding:5px 10px;font:inherit;border:1px solid #c9ced6;border-radius:6px;background:#fff;cursor:pointer');
+  revert.type = 'button';
+  revert.setAttribute('data-revert-all', '');
+  revert.addEventListener('click', () => {
+    revert.disabled = true;
+    Promise.resolve(journal.revertAll()).then(() => {
+      revert.disabled = false;
+      refreshSummary(state, journal);
+    });
+  });
+  return revert;
+}
+
+function journalSummary(doc, journal, state) {
+  state.summaryNode = el(doc, 'p', journal.summary(), 'margin:6px 0 0;font-size:11px;color:#5a6068');
+  state.summaryNode.setAttribute('data-journal-summary', '');
+  state.summaryNode.setAttribute('aria-live', 'polite');
+  return state.summaryNode;
+}
+
 /*
  * Monta la misma batería de demos — misma UI, mismo demo.run(), mismos chips
  * de tres estados de demoBlock() — directamente en un contenedor de la propia
@@ -178,6 +200,20 @@ export function demoBlock(doc, demo, scene, state) {
 export function mountInlineDemos(doc, container, demos, scene) {
   const state = {};
   for (const demo of demos) container.appendChild(demoBlock(doc, demo, scene, state));
+  // La vitrina no escribe nada: no hay nada que revertir ni que limpiar.
+  const writes = demos.filter((demo) => demo.persists);
+  if (!writes.length) return;
+  const canRevert = writes.some((demo) => !demo.manualCleanup);
+  if (canRevert) {
+    container.append(revertButton(doc, scene.journal, state), journalSummary(doc, scene.journal, state));
+  }
+  const note = el(doc, 'p',
+    canRevert
+      ? 'Revierte antes de salir de esta página: el diario no se conserva al navegar. Lo que quede se limpia a mano (poc/README.md).'
+      : 'Estas acciones no se pueden revertir por programa: se limpian a mano (poc/README.md).',
+    'margin:4px 0 0;font-size:0.85rem;color:#666');
+  note.setAttribute('data-cleanup-note', '');
+  container.appendChild(note);
 }
 
 export function renderDemos(scene) {
@@ -234,25 +270,10 @@ export function renderDemos(scene) {
   restore.setAttribute('data-restore-showcase', '');
   restore.addEventListener('click', () => scene.showcase.restoreAll(scene.ctx));
 
-  const revert = el(doc, 'button', 'Revertir todo',
-    'padding:5px 10px;font:inherit;border:1px solid #c9ced6;border-radius:6px;background:#fff;cursor:pointer');
-  revert.type = 'button';
-  revert.setAttribute('data-revert-all', '');
-  revert.addEventListener('click', () => {
-    revert.disabled = true;
-    Promise.resolve(scene.journal.revertAll()).then(() => {
-      revert.disabled = false;
-      refreshSummary(state, scene.journal);
-    });
-  });
-
-  controls.append(restore, revert);
+  controls.append(restore, revertButton(doc, scene.journal, state));
   frag.appendChild(controls);
 
-  state.summaryNode = el(doc, 'p', scene.journal.summary(), 'margin:6px 0 0;font-size:11px;color:#5a6068');
-  state.summaryNode.setAttribute('data-journal-summary', '');
-  state.summaryNode.setAttribute('aria-live', 'polite');
-  frag.appendChild(state.summaryNode);
+  frag.appendChild(journalSummary(doc, scene.journal, state));
 
   frag.appendChild(el(doc, 'p',
     'Lo que el diario no puede deshacer queda trazable: todo lo creado lleva el prefijo ' +

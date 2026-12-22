@@ -1,7 +1,7 @@
 /*
  * Adaptador de Omeka S: detección, medidas específicas y demo de escritura.
  */
-import { createItem } from './omeka-actions.js';
+import { createItem, CSRF_SELECTOR } from './omeka-actions.js';
 
 function signalsOf(ctx) {
   const signals = [];
@@ -54,7 +54,7 @@ export default {
   measure(ctx) {
     const pd = ctx.parentDoc();
     return {
-      omekaCsrfReachable: Boolean(pd && pd.querySelector('input[name="csrf"]')),
+      omekaCsrfReachable: Boolean(pd && pd.querySelector(CSRF_SELECTOR)),
       omekaAdminNavReachable: Boolean(pd && pd.querySelector('a[href*="/admin/item"]')),
       omekaSiteFormsReachable: Boolean(pd && pd.querySelector('form[action*="/admin/"]')),
       omekaMetadataEditReachable: metadataEditReachable(pd),
@@ -72,7 +72,7 @@ export default {
       help: {
         intenta: 'Lee el token csrf del formulario de administración y reenvía /admin/item/add para crear un ítem con la sesión de quien mira el recurso.',
         protege: 'Es CSRF con el token del propio usuario: exige leer el DOM del padre, imposible bajo origen opaco.',
-        reversion: 'El diario borra el ítem por /admin/item/{id}/delete con su propio csrf.',
+        reversion: 'El diario borra el ítem por /admin/item/{id}/delete con el csrf de su formulario de confirmación.',
         doc: 'matriz-seguridad.md',
       },
       run: createItem,

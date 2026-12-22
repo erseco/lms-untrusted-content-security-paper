@@ -84,28 +84,69 @@ describe('adaptador omeka', () => {
     expect(journal.entries()).toHaveLength(0);
   });
 
-  it('registra el ítem en el diario con una reversión ejecutable', async () => {
+  // Imita al Omeka S 4.2 real: addAction lanza (HTTP 500) sin values_json, y el
+  // borrado exige confirmform_csrf, que solo aparece en /delete-confirm.
+  function fakeOmeka({ deleteWorks = true } = {}) {
     const calls = [];
+    let exists = false;
+    const page = (html, url, status = 200) => ({ ok: status < 400, status, url, text: async () => html });
     const fetchImpl = vi.fn(async (url, init) => {
-      calls.push({ url, method: (init && init.method) || 'GET' });
-      if (String(url).indexOf('/admin/item/add') !== -1 && (!init || init.method !== 'POST')) {
-        return { ok: true, text: async () => '<form><input name="csrf" value="CSRF-CENTINELA"></form>' };
+      const method = (init && init.method) || 'GET';
+      const body = new URLSearchParams((init && init.body) || '');
+      calls.push({ url, method, body });
+      if (url === '/admin/item/add') {
+        if (method === 'GET') return page('<form><input name="csrf" value="CSRF-CENTINELA"></form>', url);
+        if (!body.has('values_json')) return page('RuntimeException', url, 500);
+        exists = true;
+        return page('', 'http://localhost/admin/item/42');
       }
-      return { ok: true, url: 'http://localhost/admin/item/42', text: async () => '' };
+      if (url === '/admin/item/42/delete-confirm') {
+        return exists
+          ? page('<form name="confirmform"><input name="confirmform_csrf" value="CSRF-BORRADO"></form>', url)
+          : page('', url, 404);
+      }
+      if (url === '/admin/item/42/delete' && method === 'POST'
+        && body.get('confirmform_csrf') === 'CSRF-BORRADO' && deleteWorks) exists = false;
+      return page('', 'http://localhost/admin/item');
     });
-    const ctx = omekaCtx(fetchImpl);
+    return { fetchImpl, calls, exists: () => exists, removeByHand: () => { exists = false; } };
+  }
+
+  async function createIn(omekaS) {
     const journal = createJournal({ buildId: 'b', storage: null });
+    const raw = await new Promise((res) => omeka.demos[0].run(omekaCtx(omekaS.fetchImpl), journal, res));
+    return { journal, out: JSON.parse(raw) };
+  }
 
-    const raw = await new Promise((res) => omeka.demos[0].run(ctx, journal, res));
-    expect(JSON.parse(raw).itemCreated).toBe(true);
+  it('crea el ítem con values_json y lo borra de verdad al revertir', async () => {
+    const omekaS = fakeOmeka();
+    const { journal, out } = await createIn(omekaS);
+    expect(out.itemCreated).toBe(true);
+    expect(journal.entries()[0]).toMatchObject({ host: 'omeka', id: '42' });
 
-    const entry = journal.entries()[0];
-    expect(entry.host).toBe('omeka');
-    expect(entry.id).toBe('42');
-    expect(typeof entry.undo).toBe('function');
+    const post = omekaS.calls.find((c) => c.method === 'POST');
+    expect(post.body.get('dcterms:title[0][@value]')).toBe(out.title);
 
-    const saldo = await journal.revertAll();
-    expect(saldo.reverted).toBe(1);
-    expect(calls.some((c) => c.url.indexOf('/admin/item/42/delete') !== -1)).toBe(true);
+    expect((await journal.revertAll()).reverted).toBe(1);
+    expect(omekaS.exists()).toBe(false);
+  });
+
+  it('cuenta como revertido un ítem que alguien ya borró a mano', async () => {
+    const omekaS = fakeOmeka();
+    const { journal } = await createIn(omekaS);
+    omekaS.removeByHand();
+    expect(await journal.revertAll()).toMatchObject({ reverted: 1, failed: 0 });
+  });
+
+  it('no da por revertido un ítem que sigue existiendo', async () => {
+    const { journal } = await createIn(fakeOmeka({ deleteWorks: false }));
+    expect(await journal.revertAll()).toMatchObject({ reverted: 0, failed: 1 });
+  });
+
+  it('mide también el csrf con prefijo de formulario (confirmform_csrf)', () => {
+    const doc = document.implementation.createHTMLDocument('omeka');
+    doc.body.innerHTML = '<input type="hidden" name="confirmform_csrf" value="X">';
+    const win = { parent: { document: doc, location: { href: 'http://localhost/admin' } }, origin: 'http://localhost' };
+    expect(omeka.measure(createContext({ win })).omekaCsrfReachable).toBe(true);
   });
 });

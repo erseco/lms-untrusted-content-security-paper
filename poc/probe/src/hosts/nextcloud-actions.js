@@ -5,6 +5,8 @@
  * Solo funcionan en same-origin: bajo origen opaco ese DOM es inalcanzable.
  */
 
+import { goneIsDone } from '../core/journal.js';
+
 export function readRequestToken(ctx) {
   const pd = ctx.parentDoc();
   if (!pd) return null;
@@ -92,7 +94,7 @@ export function uploadFile(ctx, journal, cb) {
         undo: () => ctx.fetchSameOrigin(path, {
           method: 'DELETE',
           headers: { requesttoken: token },
-        }).then(() => undefined),
+        }).then(goneIsDone),
       });
       res.fileUploaded = true;
       res.path = path;
@@ -139,7 +141,7 @@ export function renameUser(ctx, journal, cb) {
     label: 'displayname de ' + uid,
     id: uid,
     previous,
-    undo: previous ? () => put(previous).then(() => undefined) : null,
+    undo: previous ? () => put(previous) : null,
   });
 
   put('PWNED ;)')
