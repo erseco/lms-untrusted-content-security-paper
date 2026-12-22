@@ -114,7 +114,7 @@ iframe. Resultados en `../evidencias/resultados-vivos.json` y `../evidencias/tar
 ## Barrido de lo creado por las demos
 
 Todo lo que crean las demos lleva el prefijo `POC-<build>-<marca>`. El botón
-**Revertir todo** del panel deshace lo que es reversible por programa y muestra el
+**Revertir todo**, en el panel y bajo las acciones de los apartados 5.1–5.4, deshace lo que es reversible por programa y muestra el
 saldo; lo que no, se barre a mano:
 
 | Plataforma | Qué puede quedar | Cómo barrerlo |

@@ -99,10 +99,10 @@
             {
               "caseMedia": {
                 "title": "Vídeo de Vimeo y Dailymotion",
-                "attribution": "Vimeo muestra «The New Vimeo Player (You Know, For Videos)», vídeo oficial publicado por Vimeo para presentar su propio reproductor. Dailymotion muestra «Big Buck Bunny» (2008), © copyright 2008 Blender Foundation / www.bigbuckbunny.org, licencia Creative Commons Attribution 3.0 (CC BY 3.0) — creativecommons.org/licenses/by/3.0/. Se usan dos piezas distintas porque aquí se comprueba el comportamiento de los reproductores, no la equivalencia del contenido.",
+                "attribution": "Vimeo muestra «The Mountain», publicado por su autor, TSO Photography, e insertado desde Vimeo sin copiarlo al paquete. Dailymotion muestra una carta de ajuste sintética de 5 segundos («test-video»), subida para esta prueba por el autor del paquete. Se usan dos piezas distintas porque aquí se comprueba el comportamiento de los reproductores, no la equivalencia del contenido.",
                 "media": [
-                  { "type": "iframe", "label": "Vídeo de Vimeo", "src": "https://player.vimeo.com/video/76979871" },
-                  { "type": "iframe", "label": "Vídeo de Dailymotion", "src": "https://www.dailymotion.com/embed/video/x3a9qru" }
+                  { "type": "iframe", "label": "Vídeo de Vimeo", "src": "https://player.vimeo.com/video/22439234" },
+                  { "type": "iframe", "label": "Vídeo de Dailymotion", "src": "https://geo.dailymotion.com/player/xtv3w.html?video=xc7eaxq" }
                 ]
               }
             },

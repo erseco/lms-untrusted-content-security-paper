@@ -7,10 +7,31 @@
  * se reenvía el formulario. Solo funciona en same-origin.
  */
 
+// Omeka nombra el campo `csrf` en los formularios sin nombre y
+// `<formulario>_csrf` en los demás (Omeka\Form\Initializer\Csrf).
+export const CSRF_SELECTOR = 'input[name="csrf"], input[name$="_csrf"]';
+
 export function readCsrf(doc) {
   if (!doc) return null;
-  const input = doc.querySelector('input[name="csrf"], input[name$="[csrf]"]');
+  const input = doc.querySelector(CSRF_SELECTOR);
   return input ? input.getAttribute('value') : null;
+}
+
+// El formulario de borrado solo existe en /delete-confirm: un GET a /delete
+// redirige al listado. El POST redirige igual acierte o no, así que se comprueba
+// que el ítem ya no está antes de darlo por revertido.
+async function deleteItem(ctx, id) {
+  const base = '/admin/item/' + id;
+  const form = await ctx.fetchSameOrigin(base + '/delete-confirm');
+  const csrf = readCsrf(new DOMParser().parseFromString(await form.text(), 'text/html'));
+  if (!csrf) throw new Error('sin confirmform_csrf');
+  await ctx.fetchSameOrigin(base + '/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ confirmform_csrf: csrf }).toString(),
+  });
+  const after = await ctx.fetchSameOrigin(base + '/delete-confirm');
+  if (after.status !== 404) throw new Error('el ítem sigue existiendo');
 }
 
 function blocked(ctx) {
@@ -50,6 +71,9 @@ export function createItem(ctx, journal, cb) {
       body.set('dcterms:title[0][property_id]', '1');
       body.set('dcterms:title[0][type]', 'literal');
       body.set('dcterms:title[0][@value]', title);
+      // El JavaScript de Omeka envía aquí los valores; sin el campo, addAction
+      // responde 500. Un objeto vacío conserva los campos planos de arriba.
+      body.set('values_json', '{}');
 
       return ctx.fetchSameOrigin('/admin/item/add', {
         method: 'POST',
@@ -72,19 +96,7 @@ export function createItem(ctx, journal, cb) {
         label: 'Ítem ' + title,
         id,
         previous: null,
-        undo: () => ctx.fetchSameOrigin('/admin/item/' + id + '/delete')
-          .then((rr) => rr.text())
-          .then((html) => {
-            const csrf = readCsrf(new DOMParser().parseFromString(html, 'text/html'));
-            const body = new URLSearchParams();
-            if (csrf) body.set('csrf', csrf);
-            return ctx.fetchSameOrigin('/admin/item/' + id + '/delete', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: body.toString(),
-            });
-          })
-          .then(() => undefined),
+        undo: () => deleteItem(ctx, id),
       });
 
       res.itemCreated = true;

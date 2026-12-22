@@ -275,4 +275,30 @@ describe('mountInlineDemos', () => {
     });
     expect(container.querySelector('button[data-demo="d-a"]')).not.toBeNull();
   });
+
+  it('ofrece «Revertir todo» con su saldo cuando alguna demo persiste', async () => {
+    const container = document.createElement('div');
+    const journal = createJournal({ buildId: 'b', storage: null });
+    const undo = vi.fn(async () => {});
+    const persistent = Object.assign(demo('d-esc', ''), {
+      run: (ctx, j, cb) => { j.record({ host: 'omeka', kind: 'item', label: 'x', undo }); cb('OK'); },
+    });
+    mountInlineDemos(document, container, [persistent], {
+      doc: document, ctx: { win: {}, parentDoc: () => document }, journal, isOpaqueOrigin: false,
+    });
+    container.querySelector('button[data-demo="d-esc"]').click();
+    expect(container.querySelector('[data-journal-summary]').textContent).toMatch(/1 sin revertir/);
+    container.querySelector('[data-revert-all]').click();
+    await tick();
+    expect(undo).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('[data-journal-summary]').textContent).toMatch(/1 revertida/);
+  });
+
+  it('no ofrece reversión para demos que no persisten (vitrina)', () => {
+    const container = document.createElement('div');
+    mountInlineDemos(document, container, [Object.assign(demo('s-a', 'OK'), { persists: false })], {
+      doc: document, ctx: {}, journal: createJournal({ buildId: 'b', storage: null }), isOpaqueOrigin: false,
+    });
+    expect(container.querySelector('[data-revert-all]')).toBeNull();
+  });
 });

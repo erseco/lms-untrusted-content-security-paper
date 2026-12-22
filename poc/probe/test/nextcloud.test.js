@@ -83,6 +83,14 @@ describe('adaptador nextcloud', () => {
     expect(calls.some((c) => c.method === 'DELETE')).toBe(true);
   });
 
+  it('un borrado rechazado por el servidor no cuenta como revertido', async () => {
+    const fetchImpl = vi.fn(async (url, init) => (
+      init.method === 'DELETE' ? { ok: false, status: 403 } : { ok: true, status: 201, text: async () => '' }));
+    const journal = createJournal({ buildId: 'b', storage: null });
+    await new Promise((res) => nextcloud.demos[0].run(ncCtx(fetchImpl), journal, res));
+    expect(await journal.revertAll()).toMatchObject({ reverted: 0, failed: 1 });
+  });
+
   it('el rename guarda el nombre anterior y sabe revertirlo', async () => {
     const bodies = [];
     const fetchImpl = vi.fn(async (url, init) => {

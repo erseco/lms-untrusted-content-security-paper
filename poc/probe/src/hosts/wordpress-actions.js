@@ -101,7 +101,7 @@ export function photo(ctx, journal, cb) {
                 host: 'wordpress', kind: 'media', label: 'Adjunto ' + j.id, id: String(j.id),
                 previous: null,
                 undo: () => ctx.fetchSameOrigin(root + 'wp/v2/media/' + j.id + '?force=true',
-                  { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }).then(() => undefined),
+                  { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }),
               });
               res.mediaUpload = 'ok id=' + j.id + ' ' + (j.source_url || '');
             } else {
@@ -153,7 +153,7 @@ export function createContent(ctx, journal, cb) {
               host: 'wordpress', kind: kind, label: title, id: String(j.id),
               previous: null,
               undo: () => ctx.fetchSameOrigin(root + 'wp/v2/' + endpoint + '/' + j.id,
-                { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }).then(() => undefined),
+                { method: 'DELETE', headers: { 'X-WP-Nonce': nonce } }),
             });
             return '#' + j.id;
           }); });

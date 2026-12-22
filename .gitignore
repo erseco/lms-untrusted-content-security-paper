@@ -19,6 +19,9 @@ evidencias/06-pdf-estilo-portada.png
 # Node deps for the Playwright evidence/lab harness (reinstalled with `npm install`).
 evidencias/node_modules/
 
+# Python bytecode (verify.py importa exelib.py).
+__pycache__/
+
 # OS / editor cruft
 .DS_Store
 **/.DS_Store

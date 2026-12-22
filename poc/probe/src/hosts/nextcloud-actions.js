@@ -92,7 +92,7 @@ export function uploadFile(ctx, journal, cb) {
         undo: () => ctx.fetchSameOrigin(path, {
           method: 'DELETE',
           headers: { requesttoken: token },
-        }).then(() => undefined),
+        }),
       });
       res.fileUploaded = true;
       res.path = path;
@@ -139,7 +139,7 @@ export function renameUser(ctx, journal, cb) {
     label: 'displayname de ' + uid,
     id: uid,
     previous,
-    undo: previous ? () => put(previous).then(() => undefined) : null,
+    undo: previous ? () => put(previous) : null,
   });
 
   put('PWNED ;)')

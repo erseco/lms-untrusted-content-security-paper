@@ -593,8 +593,13 @@ with zipfile.ZipFile(ELPX) as archive:
         )
         if title == "2.2. Vimeo y Dailymotion":
             check(
-                "https://player.vimeo.com/video/76979871" in html,
-                f"{path}: no contiene el vídeo oficial y embebible de Vimeo esperado",
+                "https://player.vimeo.com/video/22439234" in html,
+                f"{path}: no contiene el vídeo de Vimeo esperado",
+            )
+            # Sin Player ID en la ruta, Dailymotion responde 403 a cualquier vídeo.
+            check(
+                "https://geo.dailymotion.com/player/xtv3w.html?video=xc7eaxq" in html,
+                f"{path}: el vídeo de Dailymotion no lleva Player ID",
             )
         if title == "3.4. PDF remoto":
             remote_pdf = "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf"

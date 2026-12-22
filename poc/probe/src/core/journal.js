@@ -80,7 +80,10 @@ export function createJournal(options) {
           continue;
         }
         try {
-          await entry.undo();
+          // fetch no rechaza ante un 4xx/5xx: sin esto, un borrado denegado
+          // contaría como revertido.
+          const response = await entry.undo();
+          if (response && response.ok === false) throw new Error('HTTP ' + response.status);
           entry.status = 'reverted';
           saldo.reverted += 1;
         } catch (e) {
