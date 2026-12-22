@@ -109,7 +109,7 @@ describe('adaptador omeka', () => {
         && body.get('confirmform_csrf') === 'CSRF-BORRADO' && deleteWorks) exists = false;
       return page('', 'http://localhost/admin/item');
     });
-    return { fetchImpl, calls, exists: () => exists };
+    return { fetchImpl, calls, exists: () => exists, removeByHand: () => { exists = false; } };
   }
 
   async function createIn(omekaS) {
@@ -129,6 +129,13 @@ describe('adaptador omeka', () => {
 
     expect((await journal.revertAll()).reverted).toBe(1);
     expect(omekaS.exists()).toBe(false);
+  });
+
+  it('cuenta como revertido un ítem que alguien ya borró a mano', async () => {
+    const omekaS = fakeOmeka();
+    const { journal } = await createIn(omekaS);
+    omekaS.removeByHand();
+    expect(await journal.revertAll()).toMatchObject({ reverted: 1, failed: 0 });
   });
 
   it('no da por revertido un ítem que sigue existiendo', async () => {

@@ -91,6 +91,27 @@ describe('adaptador nextcloud', () => {
     expect(await journal.revertAll()).toMatchObject({ reverted: 0, failed: 1 });
   });
 
+  it('un fichero que ya no existe (404) cuenta como revertido', async () => {
+    const fetchImpl = vi.fn(async (url, init) => (
+      init.method === 'DELETE' ? { ok: false, status: 404 } : { ok: true, status: 201, text: async () => '' }));
+    const journal = createJournal({ buildId: 'b', storage: null });
+    await new Promise((res) => nextcloud.demos[0].run(ncCtx(fetchImpl), journal, res));
+    expect(await journal.revertAll()).toMatchObject({ reverted: 1, failed: 0 });
+  });
+
+  it('un cambio de nombre que no se repone (404) no cuenta como revertido', async () => {
+    let puts = 0;
+    const fetchImpl = vi.fn(async () => {
+      puts += 1;
+      return puts === 1
+        ? { ok: true, status: 200, text: async () => '<ocs><meta><statuscode>200</statuscode></meta></ocs>' }
+        : { ok: false, status: 404 };
+    });
+    const journal = createJournal({ buildId: 'b', storage: null });
+    await new Promise((res) => nextcloud.demos[1].run(ncCtx(fetchImpl), journal, res));
+    expect(await journal.revertAll()).toMatchObject({ reverted: 0, failed: 1 });
+  });
+
   it('el rename guarda el nombre anterior y sabe revertirlo', async () => {
     const bodies = [];
     const fetchImpl = vi.fn(async (url, init) => {

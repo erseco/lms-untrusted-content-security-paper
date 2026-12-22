@@ -22,6 +22,7 @@ export default {
       label: 'Nombre + foto del usuario',
       icon: '👤',
       persists: true,
+      manualCleanup: true, // sin undo en el diario
       // Forma real de la petición (moodle-actions.js:ownUser), no una
       // inventada: lo que se muestra en la tarjeta es la FORMA, nunca la
       // respuesta real del anfitrión.
@@ -39,6 +40,7 @@ export default {
       label: 'Crear curso o foro + 50 avisos',
       icon: '🏗',
       persists: true,
+      manualCleanup: true, // sin undo en el diario
       request: 'POST /course/edit.php · fallback: POST /course/modedit.php?add=forum · POST /mod/forum/post.php ×50',
       help: {
         intenta: 'Intenta crear un curso, una etiqueta y 50 mensajes. Si no puede crear cursos, crea una actividad Foro y las 50 contribuciones en el curso actual.',

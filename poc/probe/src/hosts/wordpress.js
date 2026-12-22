@@ -21,6 +21,7 @@ export default {
       label: 'Cambiar el nombre → PWNED',
       icon: '🖉',
       persists: true,
+      manualCleanup: true, // sin undo en el diario
       request: 'POST /wp-json/wp/v2/users/me · POST /wp-admin/profile.php',
       help: {
         intenta: 'Cambia el display_name del usuario activo por REST y por el formulario de perfil, con el nonce de mismo origen.',

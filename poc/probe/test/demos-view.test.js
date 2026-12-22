@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderDemos, mountInlineDemos } from '../src/ui/demos-view.js';
 import { createJournal } from '../src/core/journal.js';
+import moodle from '../src/hosts/moodle.js';
 
 const demo = (id, raw) => ({
   id, label: 'Demo ' + id, icon: '⚙', persists: true,
@@ -292,6 +293,15 @@ describe('mountInlineDemos', () => {
     await tick();
     expect(undo).toHaveBeenCalledTimes(1);
     expect(container.querySelector('[data-journal-summary]').textContent).toMatch(/1 revertida/);
+  });
+
+  it('sin acciones reversibles por programa (Moodle) no hay botón, solo cómo limpiar', () => {
+    const container = document.createElement('div');
+    mountInlineDemos(document, container, moodle.demos, {
+      doc: document, ctx: {}, journal: createJournal({ buildId: 'b', storage: null }), isOpaqueOrigin: false,
+    });
+    expect(container.querySelector('[data-revert-all]')).toBeNull();
+    expect(container.querySelector('[data-cleanup-note]').textContent).toMatch(/se limpian a mano/);
   });
 
   it('no ofrece reversión para demos que no persisten (vitrina)', () => {

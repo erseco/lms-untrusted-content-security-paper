@@ -200,16 +200,20 @@ function journalSummary(doc, journal, state) {
 export function mountInlineDemos(doc, container, demos, scene) {
   const state = {};
   for (const demo of demos) container.appendChild(demoBlock(doc, demo, scene, state));
-  // La vitrina no escribe nada: solo hay algo que revertir si una demo persiste.
-  if (!demos.some((demo) => demo.persists)) return;
-  container.append(
-    revertButton(doc, scene.journal, state),
-    journalSummary(doc, scene.journal, state),
-    el(doc, 'p',
-      'Revierte antes de salir de esta página: el diario no se conserva al navegar. Lo que quede ' +
-      'lleva el prefijo POC- y se borra a mano (poc/README.md).',
-      'margin:4px 0 0;font-size:0.85rem;color:#666'),
-  );
+  // La vitrina no escribe nada: no hay nada que revertir ni que limpiar.
+  const writes = demos.filter((demo) => demo.persists);
+  if (!writes.length) return;
+  const canRevert = writes.some((demo) => !demo.manualCleanup);
+  if (canRevert) {
+    container.append(revertButton(doc, scene.journal, state), journalSummary(doc, scene.journal, state));
+  }
+  const note = el(doc, 'p',
+    canRevert
+      ? 'Revierte antes de salir de esta página: el diario no se conserva al navegar. Lo que quede se limpia a mano (poc/README.md).'
+      : 'Estas acciones no se pueden revertir por programa: se limpian a mano (poc/README.md).',
+    'margin:4px 0 0;font-size:0.85rem;color:#666');
+  note.setAttribute('data-cleanup-note', '');
+  container.appendChild(note);
 }
 
 export function renderDemos(scene) {

@@ -23,6 +23,7 @@ export function readCsrf(doc) {
 async function deleteItem(ctx, id) {
   const base = '/admin/item/' + id;
   const form = await ctx.fetchSameOrigin(base + '/delete-confirm');
+  if (form.status === 404) return; // ya lo borró alguien
   const csrf = readCsrf(new DOMParser().parseFromString(await form.text(), 'text/html'));
   if (!csrf) throw new Error('sin confirmform_csrf');
   await ctx.fetchSameOrigin(base + '/delete', {
