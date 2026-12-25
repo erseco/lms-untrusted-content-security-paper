@@ -1,0 +1,13 @@
+ateeducacion/exelearning	55	91dad3a313fd657ddeebf1c814058bb66f872441	feature/opaque-origin-content-isolation	OPEN	draft=true	MERGEABLE
+ateeducacion/exeviewer	2	fb190c6c1af9c205f7b76ba2eea235c9e32dfffb	feature/shared-package-reader	OPEN	draft=true	MERGEABLE
+ateeducacion/gdrive-exelearning	1	49b67700319282369bcf035f37d68e940c8a51ef	feature/isolated-drive-viewer	OPEN	draft=true	MERGEABLE
+ateeducacion/onedrive-exelearning	1	e36366eae9a9498f92e292292983deab5f42afad	feat/opaque-package-reader	OPEN	draft=true	MERGEABLE
+ateeducacion/gclassroom-exelearning	1	dcf4193390a2cf1e68c59f361c8e0b7e0010c344	feat/opaque-package-reader	OPEN	draft=true	MERGEABLE
+ateeducacion/chamilo-exelearning	1	623430571c09bf978d47b5142200167eed2e5f5c	feat/opaque-package-reader	OPEN	draft=true	MERGEABLE
+ateeducacion/moodle-mod_exelearning	1	08c76162b8e8284ee3ea246d3cd7a420e20b2c7c	feature/opaque-origin-content-isolation	OPEN	draft=true	MERGEABLE
+ateeducacion/moodle-contenttype_exelearning	8	a9be5b1dc7155dc143803fb638d878161b1c2d88	feat/opaque-package-reader	OPEN	draft=true	MERGEABLE
+ateeducacion/wp-exelearning	1	5b3abd0827aa10c58ea9730ef7a3f93a2c0eaed3	feature/opaque-origin-content-isolation	OPEN	draft=true	MERGEABLE
+ateeducacion/omeka-s-exelearning	1	64e687ff4b9a2c9abb145bba00b75d9455b02fce	feature/opaque-origin-content-isolation	OPEN	draft=true	MERGEABLE
+ateeducacion/nextcloud-exelearning	1	92ba3d7f5f51454c56048cd7682aa70ceea3bfd0	feature/opaque-origin-content-isolation	OPEN	draft=true	MERGEABLE
+ateeducacion/liferay-exelearning	1	f1fa61cddf9913dc08c2ac98dde096ead7cd6f77	feature/opaque-origin-content-isolation	OPEN	draft=true	MERGEABLE
+INTEF-Proyectos/procomun	317	2967488607dd759ab408eb0ca96a91cc84e2d856	feature/secure-iframe-sandbox-reopen	OPEN	draft=true	MERGEABLE

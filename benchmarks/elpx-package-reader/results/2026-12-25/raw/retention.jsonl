@@ -1,0 +1,4 @@
+{"app":"viewer-before","scenario":"pages","before":[222,514,615,555,612],"after":[203,332,461,379,433]}
+{"app":"viewer-before","scenario":"courses","before":[169,283,353,375,382,355],"after":[164,205,226,247,253,273]}
+{"app":"viewer-after","scenario":"pages","before":[227,536,622,534,703],"after":[208,340,453,427,461]}
+{"app":"viewer-after","scenario":"courses","before":[158,285,305,374,381,300],"after":[155,204,231,242,254,272]}

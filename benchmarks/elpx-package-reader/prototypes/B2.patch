@@ -1,0 +1,179 @@
+diff --git a/proto/A/public/app/embedding/PackageReader.js b/proto/B2/public/app/embedding/PackageReader.js
+index c18ae9a..c58d693 100644
+--- a/proto/A/public/app/embedding/PackageReader.js
++++ b/proto/B2/public/app/embedding/PackageReader.js
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: AGPL-3.0
+ // Standalone reader adapted from ateeducacion/gdrive-exelearning. Only hosts opening local ZIPs need it.
+-import { unzipSync } from 'fflate';
++import { inflateSync, strFromU8 } from 'fflate';
+ import { openExternalLink } from '../../../src/shared/external-media/links.ts';
+ import {
+     cancelledPageLink,
+@@ -13,6 +13,8 @@ import {
+ 
+ export { PREVIEW_SANDBOX } from '../workarea/interface/elements/preview/previewDocument.js';
+ 
++const MEDIA = /^(audio|video|image)\//;
++
+ export const DEFAULT_LIMITS = Object.freeze({
+     maxEntries: 5000,
+     maxUncompressedBytes: 500 * 1024 * 1024,
+@@ -47,55 +49,118 @@ export function looksLikeZip(buffer) {
+     return buffer.byteLength >= 4 && new DataView(buffer).getUint32(0, true) === 0x04034b50;
+ }
+ 
+-/** Keep entries binary. Check the directory before allocating and the decoded sizes before use. */
+-export async function readPackage(buffer, limits = DEFAULT_LIMITS) {
+-    if (buffer.byteLength > limits.maxCompressedBytes) {
++// Where each entry is. fflate reads the same fields, but only from an archive that is whole in memory.
++async function readDirectory(read, total) {
++    const from = Math.max(0, total - 22 - 65535);
++    const tail = await read(from, total);
++    let end = tail.byteLength - 22;
++    while (end >= 0 && tail.getUint32(end, true) !== 0x06054b50) end--;
++    let count = tail.getUint16(end + 8, true);
++    let start = tail.getUint32(end + 16, true);
++    if (end >= 20 && tail.getUint32(end - 20, true) === 0x07064b50) {
++        const at = Number(tail.getBigUint64(end - 12, true));
++        const zip64 = await read(at, at + 56);
++        if (zip64.getUint32(0, true) === 0x06064b50) {
++            count = zip64.getUint32(32, true);
++            start = Number(zip64.getBigUint64(48, true));
++        }
++    }
++    const view = await read(start, from + end);
++    const bytes = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
++    const list = [];
++    for (let at = 0; count--;) {
++        const nameEnd = at + 46 + view.getUint16(at + 28, true);
++        const extraEnd = nameEnd + view.getUint16(at + 30, true);
++        const entry = {
++            name: strFromU8(bytes.subarray(at + 46, nameEnd), !(view.getUint16(at + 8, true) & 2048)),
++            compression: view.getUint16(at + 10, true),
++            size: view.getUint32(at + 20, true),
++            originalSize: view.getUint32(at + 24, true),
++            offset: view.getUint32(at + 42, true),
++        };
++        for (let extra = nameEnd; extra + 4 < extraEnd; extra += 4 + view.getUint16(extra + 2, true)) {
++            if (view.getUint16(extra, true) !== 1) continue;
++            let field = extra + 4;
++            for (const key of ['originalSize', 'size', 'offset']) {
++                if (entry[key] !== 0xffffffff) continue;
++                entry[key] = Number(view.getBigUint64(field, true));
++                field += 8;
++            }
++            break;
++        }
++        list.push(entry);
++        at = extraEnd + view.getUint16(at + 32, true);
++    }
++    return { list, start };
++}
++
++/**
++ * Check the whole directory before allocating. Give it the File or Blob of the archive where there is one:
++ * only the parts in use are read, and stored audio and video stay in it.
++ */
++export async function readPackage(archive, limits = DEFAULT_LIMITS) {
++    const total = archive.size ?? archive.byteLength;
++    if (total > limits.maxCompressedBytes) {
+         throw new ZipReadError('PACKAGE_TOO_LARGE', 'error.packageTooLarge', {
+-            size: buffer.byteLength, max: limits.maxCompressedBytes,
++            size: total, max: limits.maxCompressedBytes,
+         });
+     }
+-    if (!looksLikeZip(buffer)) throw new ZipReadError('NOT_A_ZIP', 'error.notZip');
++    const inFile = archive instanceof Blob;
++    const read = async (start, end) => inFile
++        ? new DataView(await archive.slice(start, end).arrayBuffer())
++        : new DataView(archive, start, end - start);
++    if (!looksLikeZip(inFile ? await archive.slice(0, 4).arrayBuffer() : archive)) {
++        throw new ZipReadError('NOT_A_ZIP', 'error.notZip');
++    }
+ 
+     // Give the host a chance to paint. The async fflate API would require blob workers.
+     await new Promise(resolve => setTimeout(resolve, 0));
+-    const paths = new Map();
+-    const entries = new Map();
+     const max = limits.maxUncompressedBytes;
+-    function checkSize(size) {
+-        if (size > max) throw new ZipReadError('PACKAGE_TOO_LARGE', 'error.decompressedTooLarge', { size, max });
+-    }
+-
+-    let declared = 0;
++    const entries = new Map();
+     let totalUncompressedBytes = 0;
+     try {
+-        const decoded = unzipSync(new Uint8Array(buffer), {
+-            filter({ name, size, originalSize, compression }) {
+-                if (name.endsWith('/')) return false;
+-                if (paths.size >= limits.maxEntries) {
+-                    throw new ZipReadError('TOO_MANY_ENTRIES', 'error.tooManyEntries', { max: limits.maxEntries });
+-                }
+-                const path = normalizeEntryPath(name);
+-                if (!path || path === '__proto__' || paths.has(path)) {
+-                    throw new ZipReadError('UNSAFE_ENTRY', 'error.unsafeEntry', { name });
+-                }
+-                paths.set(path, name);
+-                // fflate copies a stored entry by `size`, whatever `originalSize` says.
+-                declared += compression ? originalSize : size;
+-                checkSize(declared);
+-                return true;
+-            },
+-        });
+-        for (const [path, name] of paths) {
+-            const data = decoded[name];
+-            totalUncompressedBytes += data.byteLength;
+-            checkSize(totalUncompressedBytes);
++        const { list, start } = await readDirectory(read, total);
++        const pending = [];
++        for (const { name, compression, size, originalSize, offset } of list) {
++            if (name.endsWith('/')) continue;
++            if (entries.size >= limits.maxEntries) {
++                throw new ZipReadError('TOO_MANY_ENTRIES', 'error.tooManyEntries', { max: limits.maxEntries });
++            }
++            const path = normalizeEntryPath(name);
++            if (!path || path === '__proto__' || entries.has(path)) {
++                throw new ZipReadError('UNSAFE_ENTRY', 'error.unsafeEntry', { name });
++            }
++            // A stored entry takes `size`, whatever `originalSize` says.
++            totalUncompressedBytes += compression ? originalSize : size;
++            if (totalUncompressedBytes > max) {
++                throw new ZipReadError('PACKAGE_TOO_LARGE', 'error.decompressedTooLarge', { size: totalUncompressedBytes, max });
++            }
++            // As fflate: more than deflate can expand to, or a method it does not read.
++            if (![0, 8].includes(compression) || (compression && originalSize > size * 1032)) throw new Error('Invalid entry');
++            entries.set(path);
+             const type = inlineMime(path);
+-            if (/^(audio|video)\//.test(type)) {
+-                // Keep one reusable Blob. Only release the decoder's own buffer, never the original ELPX.
+-                entries.set(path, new Blob([data], { type }));
+-                if (data.buffer !== buffer && data.byteLength === data.buffer.byteLength) data.buffer.transfer?.(0);
+-            } else {
+-                entries.set(path, data);
++            pending.push({ path, type, compression, size, originalSize, offset, media: MEDIA.test(type) });
++        }
++        pending.sort((a, b) => a.offset - b.offset);
++        // Read together the entries between two that stay in the archive.
++        for (let first = 0, last; first < pending.length; first = last) {
++            const inPlace = entry => entry && inFile && entry.media && !entry.compression;
++            last = first + 1;
++            if (!inPlace(pending[first])) while (last < pending.length && !inPlace(pending[last])) last++;
++            const from = pending[first].offset;
++            const block = await read(from, inPlace(pending[first]) ? from + 30 : pending[last]?.offset ?? start);
++            for (const { path, type, compression, size, originalSize, offset, media } of pending.slice(first, last)) {
++                const at = offset - from;
++                const data = at + 30 + block.getUint16(at + 26, true) + block.getUint16(at + 28, true);
++                if (inPlace(pending[first])) {
++                    if (from + data + size > start) throw new Error('Truncated entry');
++                    entries.set(path, archive.slice(from + data, from + data + size, type));
++                    continue;
++                }
++                const bytes = new Uint8Array(block.buffer, block.byteOffset + data, size);
++                const content = compression ? inflateSync(bytes, { out: new Uint8Array(originalSize) }) : bytes;
++                // One reusable Blob for each media file.
++                entries.set(path, media ? new Blob([content], { type }) : compression ? content : content.slice());
+             }
+         }
+     } catch (error) {

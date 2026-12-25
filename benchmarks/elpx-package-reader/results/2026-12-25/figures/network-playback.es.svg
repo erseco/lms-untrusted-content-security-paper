@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 433" width="900" height="433" font-family="system-ui,sans-serif" font-size="12" role="img" aria-label="Hasta que se ve el vídeo, 80 ms y 50 Mbit/s"><rect width="900" height="433" fill="#fff"/>
+<text x="16" y="26" font-size="16" font-weight="600" fill="#191919">Hasta que se ve el vídeo, 80 ms y 50 Mbit/s</text>
+<rect x="16" y="42" width="12" height="12" rx="2" fill="#257de0"/><text x="33" y="52" fill="#555">Descarga completa</text>
+<rect x="169" y="42" width="12" height="12" rx="2" fill="#f47230"/><text x="186" y="52" fill="#555">Rangos agrupados</text>
+<rect x="315" y="42" width="12" height="12" rx="2" fill="#2a9d6e"/><text x="332" y="52" fill="#555">El servidor entrega cada archivo</text>
+<text x="16" y="70" fill="#555">Mediana, mínimo y máximo, segundos, escala logarítmica. Menos es mejor.</text>
+<line x1="270.0" x2="270.0" y1="78" y2="405" stroke="#e6e6e6"/><text x="270.0" y="421" text-anchor="middle" fill="#555">0,1</text>
+<line x1="453.3" x2="453.3" y1="78" y2="405" stroke="#e6e6e6"/><text x="453.3" y="421" text-anchor="middle" fill="#555">1</text>
+<line x1="636.7" x2="636.7" y1="78" y2="405" stroke="#e6e6e6"/><text x="636.7" y="421" text-anchor="middle" fill="#555">10</text>
+<line x1="820.0" x2="820.0" y1="78" y2="405" stroke="#e6e6e6"/><text x="820.0" y="421" text-anchor="middle" fill="#555">100</text>
+<text x="260" y="112.5" text-anchor="end" fill="#191919">Vídeo de 50 MiB</text>
+<path d="M270 84h368.0q4 0 4 4v7q0 4 -4 4h-368.0z" fill="#257de0"/><line x1="641.6" x2="646.6" y1="91.5" y2="91.5" stroke="#191919" stroke-width="1.5"/><text x="653.6" y="96" fill="#191919">11</text>
+<path d="M270 101h374.9q4 0 4 4v7q0 4 -4 4h-374.9z" fill="#f47230"/><line x1="645.9" x2="649.2" y1="108.5" y2="108.5" stroke="#191919" stroke-width="1.5"/><text x="656.2" y="113" fill="#191919">12</text>
+<path d="M270 118h144.2q4 0 4 4v7q0 4 -4 4h-144.2z" fill="#2a9d6e"/><line x1="411.8" x2="424.7" y1="125.5" y2="125.5" stroke="#191919" stroke-width="1.5"/><text x="431.7" y="130" fill="#191919">0,6</text>
+<text x="260" y="175.5" text-anchor="end" fill="#191919">Vídeo de 200 MiB</text>
+<path d="M270 147h474.3q4 0 4 4v7q0 4 -4 4h-474.3z" fill="#257de0"/><line x1="747.6" x2="748.3" y1="154.5" y2="154.5" stroke="#191919" stroke-width="1.5"/><text x="755.3" y="159" fill="#191919">41</text>
+<path d="M270 164h475.2q4 0 4 4v7q0 4 -4 4h-475.2z" fill="#f47230"/><line x1="748.4" x2="749.5" y1="171.5" y2="171.5" stroke="#191919" stroke-width="1.5"/><text x="756.5" y="176" fill="#191919">41</text>
+<path d="M270 181h144.7q4 0 4 4v7q0 4 -4 4h-144.7z" fill="#2a9d6e"/><line x1="416.5" x2="422.2" y1="188.5" y2="188.5" stroke="#191919" stroke-width="1.5"/><text x="429.2" y="193" fill="#191919">0,6</text>
+<text x="260" y="238.5" text-anchor="end" fill="#191919">4 vídeos de 50 MiB</text>
+<path d="M270 210h475.7q4 0 4 4v7q0 4 -4 4h-475.7z" fill="#257de0"/><line x1="749.3" x2="750.6" y1="217.5" y2="217.5" stroke="#191919" stroke-width="1.5"/><text x="757.6" y="222" fill="#191919">41</text>
+<path d="M270 227h375.5q4 0 4 4v7q0 4 -4 4h-375.5z" fill="#f47230"/><line x1="649.4" x2="650.6" y1="234.5" y2="234.5" stroke="#191919" stroke-width="1.5"/><text x="657.6" y="239" fill="#191919">12</text>
+<path d="M270 244h141.7q4 0 4 4v7q0 4 -4 4h-141.7z" fill="#2a9d6e"/><line x1="412.1" x2="432.1" y1="251.5" y2="251.5" stroke="#191919" stroke-width="1.5"/><text x="439.1" y="256" fill="#191919">0,6</text>
+<text x="260" y="301.5" text-anchor="end" fill="#191919">Vídeo de 200 MiB comprimido</text>
+<path d="M270 273h475.1q4 0 4 4v7q0 4 -4 4h-475.1z" fill="#257de0"/><line x1="748.2" x2="749.5" y1="280.5" y2="280.5" stroke="#191919" stroke-width="1.5"/><text x="756.5" y="285" fill="#191919">41</text>
+<path d="M270 290h475.8q4 0 4 4v7q0 4 -4 4h-475.8z" fill="#f47230"/><line x1="749.6" x2="750.3" y1="297.5" y2="297.5" stroke="#191919" stroke-width="1.5"/><text x="757.3" y="302" fill="#191919">41</text>
+<path d="M270 307h194.4q4 0 4 4v7q0 4 -4 4h-194.4z" fill="#2a9d6e"/><line x1="460.6" x2="484.6" y1="314.5" y2="314.5" stroke="#191919" stroke-width="1.5"/><text x="491.6" y="319" fill="#191919">1,2</text>
+<text x="260" y="364.5" text-anchor="end" fill="#191919">Vídeo de 200 MiB en otra página</text>
+<path d="M270 336h474.7q4 0 4 4v7q0 4 -4 4h-474.7z" fill="#257de0"/><line x1="747.7" x2="749.0" y1="343.5" y2="343.5" stroke="#191919" stroke-width="1.5"/><text x="756.0" y="348" fill="#191919">41</text>
+<path d="M270 353h475.2q4 0 4 4v7q0 4 -4 4h-475.2z" fill="#f47230"/><line x1="749.1" x2="749.5" y1="360.5" y2="360.5" stroke="#191919" stroke-width="1.5"/><text x="756.5" y="365" fill="#191919">41</text>
+<path d="M270 370h159.0q4 0 4 4v7q0 4 -4 4h-159.0z" fill="#2a9d6e"/><line x1="429.9" x2="443.9" y1="377.5" y2="377.5" stroke="#191919" stroke-width="1.5"/><text x="450.9" y="382" fill="#191919">0,8</text>
+</svg>

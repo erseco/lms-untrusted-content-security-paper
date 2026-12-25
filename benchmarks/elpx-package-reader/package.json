@@ -1,0 +1,13 @@
+{
+  "name": "elpx-package-reader-benchmark",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "1.66.0"
+  },
+  "devDependencies": {
+    "@zip.js/zip.js": "2.25.1",
+    "esbuild": "0.25.12"
+  }
+}

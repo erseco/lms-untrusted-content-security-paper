@@ -1,0 +1,7 @@
+{"name":"minimal","whole":{"ms":94,"requests":1,"MiB":0},"range":{"ms":331,"requests":4,"MiB":0}}
+{"name":"course57","whole":{"ms":1209,"requests":1,"MiB":4.32},"range":{"ms":1688,"requests":7,"MiB":4.03}}
+{"name":"images4000","whole":{"ms":8290,"requests":1,"MiB":47.89},"range":{"ms":8531,"requests":4,"MiB":47.95}}
+{"name":"unused200","whole":{"ms":34051,"requests":1,"MiB":198.48},"range":{"ms":436,"requests":5,"MiB":0.06}}
+{"name":"video200","whole":{"ms":34006,"requests":1,"MiB":198.48},"range":{"ms":421,"requests":5,"MiB":0.06}}
+{"name":"four50-one","whole":{"ms":37940,"requests":1,"MiB":220.53},"range":{"ms":685,"requests":8,"MiB":0.06}}
+{"name":"unused200-deflate","whole":{"ms":36831,"requests":1,"MiB":197.8},"range":{"ms":35141,"requests":4,"MiB":197.86}}

@@ -71,6 +71,43 @@ Para cada vídeo el ensayo toma hasta ocho muestras de `currentTime`. Exige una 
 
 El banco de contenidos de Moodle tiene [ocho trabajos de compatibilidad](https://github.com/ateeducacion/moodle-contenttype_exelearning/actions/runs/50827933153) y [un trabajo de Playground](https://github.com/ateeducacion/moodle-contenttype_exelearning/actions/runs/50827933166). Pasaron los nueve. Quedan fuera del cómputo anterior porque no ejecutan esa prueba del lector en los tres motores.
 
+## Evaluación posterior del lector (25 de diciembre)
+
+Las tablas anteriores describen las revisiones consultadas ese día antes del cambio del lector y se conservan sin modificar. Después, siete borradores incorporaron un lector que valida el paquete y deja el audio y el vídeo sin comprimir fuera de la memoria de JavaScript. En los ocho repositorios que lo comparten, siete tienen ya el fichero nuevo. Chamilo conserva el anterior, que recibe los archivos desde el servidor.
+
+| Propuesta | Revisión anterior | Revisión con el lector nuevo |
+| --- | --- | --- |
+| [eXeLearning #55](https://github.com/ateeducacion/exelearning/pull/55) | `91dad3a31` | [`f1fe838c0`](https://github.com/ateeducacion/exelearning/commit/f1fe838c00321b753d00162738344fb4e10df50d) |
+| [eXeViewer #2](https://github.com/ateeducacion/exeviewer/pull/2) | `fb190c6c1` | [`86f1c8bdd`](https://github.com/ateeducacion/exeviewer/commit/86f1c8bdd5508dab02dc23f322f542330ba7ff95) |
+| [Google Drive #1](https://github.com/ateeducacion/gdrive-exelearning/pull/1) | `49b677003` | [`210b95eab`](https://github.com/ateeducacion/gdrive-exelearning/commit/210b95eabcc56c22f9b60bf36c01f669ed9be1fb) |
+| [OneDrive #1](https://github.com/ateeducacion/onedrive-exelearning/pull/1) | `e36366eae` | [`d7218885c`](https://github.com/ateeducacion/onedrive-exelearning/commit/d7218885ca6a6898abc3f4cbf9ca560ae6515544) |
+| [Google Classroom #1](https://github.com/ateeducacion/gclassroom-exelearning/pull/1) | `dcf419339` | [`647f31385`](https://github.com/ateeducacion/gclassroom-exelearning/commit/647f313856c04f77bc3fa0b47fced84cd6ed6d61) |
+| [Banco de contenidos de Moodle #8](https://github.com/ateeducacion/moodle-contenttype_exelearning/pull/8) | `a9be5b1dc` | [`52c8ada55`](https://github.com/ateeducacion/moodle-contenttype_exelearning/commit/52c8ada558e6d51b8be62d6839a1484019af0b35) |
+| [Omeka S #1](https://github.com/ateeducacion/omeka-s-exelearning/pull/1) | `64e687ff4` | [`5cff40f0a`](https://github.com/ateeducacion/omeka-s-exelearning/commit/5cff40f0a885c9249ebbd3854ec69bdb0918a82d) |
+
+El [banco de pruebas](../benchmarks/elpx-package-reader/README.md) contiene el método, los datos originales y las órdenes para repetir las medidas. Tres precisiones para leerlas:
+
+- Los 1592 y 986 MiB citados arriba compararon otra versión y otro medidor. No se pueden encadenar con las cifras nuevas.
+- «Anónima y compartida» es la memoria que el sistema no puede descartar. «Total» añade la caché de archivos y la memoria del núcleo. Las dos incluyen el navegador completo y el servidor de prueba.
+- La lectura remota por partes es un prototipo, ajeno a los borradores, medido solo en una red simulada.
+
+Validación funcional en local, el mismo día y con las revisiones nuevas:
+
+| Recorrido | Chromium 160 | Google Chrome 159 | Firefox 162 | WebKit 27.2 |
+| --- | --- | --- | --- | --- |
+| Actualizar eXeViewer desde la 4.0.6 publicada y abrir el curso que guardó | Sí | Sí | Sí | Sí |
+| Reiniciar sin red con el archivo original borrado | Sí | Sí | Sí | Sí |
+| Elegir tres archivos seguidos, sustituir durante la reproducción y doce cambios rápidos de página | Sí | Sí | Sí | Sí |
+| Criterios de instalación como aplicación | Sin errores | Sin errores | — | — |
+| Enlace a PDF, tipo y longitud | Sí | Sí | Sí | Sí |
+| YouTube avanza dentro del curso | Sí | Sí | Sí | Sí |
+| Vimeo avanza dentro del curso | No | No | No | Sí |
+| Vimeo avanza en una página corriente | No | No | No | Sí |
+
+Vimeo se comporta igual sin el curso alrededor, de modo que la prueba no permite atribuir el fallo al lector. En Electron 45 pasaron las tres pruebas del editor, incluida la de YouTube en directo. Las pruebas de Classroom para SCORM 1.2 y 2004 pasaron con un anfitrión simulado.
+
+No se ha comprobado Safari, ningún móvil ni Chromebook, la aplicación instalada desde el sistema operativo, ni cuentas reales de Drive, OneDrive o Classroom.
+
 ## Límites y comprobaciones pendientes
 
 - **OneDrive.** Falta verificar acceso, apertura y guardado en un entorno real de Microsoft 365.

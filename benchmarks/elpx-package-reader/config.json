@@ -1,0 +1,12 @@
+{
+  "playwright": "1.66.0",
+  "image": "mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe",
+  "ubuntuSnapshot": "20261220T000000Z",
+  "corpus": { "repo": "ateeducacion/elpx-test-corpus", "sha": "db9c8d7974dfde5c3d9caaa1a57e09190bc90537", "file": "corpus/valid/all-idevices.elpx" },
+  "apps": {
+    "viewer-before": { "repo": "ateeducacion/exeviewer", "sha": "fb190c6c1af9c205f7b76ba2eea235c9e32dfffb" },
+    "viewer-after": { "repo": "ateeducacion/exeviewer", "sha": "86f1c8bdd5508dab02dc23f322f542330ba7ff95" },
+    "moodle-before": { "repo": "ateeducacion/moodle-contenttype_exelearning", "sha": "a9be5b1dc7155dc143803fb638d878161b1c2d88", "path": "reader" },
+    "moodle-after": { "repo": "ateeducacion/moodle-contenttype_exelearning", "sha": "52c8ada558e6d51b8be62d6839a1484019af0b35", "path": "reader" }
+  }
+}

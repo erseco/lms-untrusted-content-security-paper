@@ -1,0 +1,30 @@
+name: Package reader benchmark
+
+# Checks that the harness still works, with small courses and one run of each kind.
+# It publishes no measurements and sets no performance limits: shared runners are too noisy.
+
+on:
+  push:
+    branches: [main]
+    paths: ['benchmarks/elpx-package-reader/**', '.github/workflows/package-reader-benchmark.yml']
+  pull_request:
+    paths: ['benchmarks/elpx-package-reader/**', '.github/workflows/package-reader-benchmark.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: benchmarks/elpx-package-reader
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: make verify
+      - run: make setup
+      - run: make benchmark-smoke

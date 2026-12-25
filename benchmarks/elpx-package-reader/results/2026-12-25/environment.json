@@ -1,0 +1,35 @@
+{
+  "measured": "2026-12-25",
+  "host": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "macOS": "26.4"
+  },
+  "docker": {
+    "server": "29.10.1",
+    "kernel": "7.0.14-linuxkit",
+    "architecture": "aarch64",
+    "cpus_available": 10,
+    "memory_bytes": 8319438848,
+    "cgroup": "2",
+    "storage_driver": "overlayfs",
+    "engine": "Docker Desktop"
+  },
+  "image": "mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe",
+  "inside": [
+    "v26.15.0",
+    "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "Python 3.12.3",
+    "chromium-1259",
+    "chromium_headless_shell-1259",
+    "ffmpeg-1013",
+    "firefox-1586",
+    "webkit-2405",
+    "aarch64"
+  ],
+  "limits": {
+    "memory_benchmark": "2 CPUs; memory limit as stated in each run (2g, 1g or 512m), no swap",
+    "network_benchmark": "2 CPUs, 3 GiB, no swap"
+  },
+  "note": "Other containers were running on the same computer. Every run used a new container or browser profile, one at a time."
+}
