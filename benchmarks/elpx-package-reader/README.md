@@ -96,4 +96,4 @@ Decisión: no se incorpora a ningún borrador. El mejor candidato es Google Driv
 
 ## Licencias
 
-El código es MIT, como el resto del repositorio. El corpus y los visores (AGPL-3.0) se descargan y no se redistribuyen aquí.
+El código es MIT, como el resto del repositorio, salvo `prototypes/`, que contiene fragmentos del lector de eXeLearning y es AGPL-3.0. El corpus y los visores (AGPL-3.0) se descargan y no se redistribuyen aquí.
