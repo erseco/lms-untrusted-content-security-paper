@@ -1,87 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
-  <title id="title">Promoción de un vídeo cross-origin desde un sandbox opaco</title>
-  <desc id="desc">El reproductor promovido es cross-origin: no puede leer el estado del LMS por la SOP.</desc>
-  
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" viewBox="0 0 1000 365" role="img" aria-labelledby="title desc">
+  <title id="title">Superposición de vídeo externo</title>
+  <desc id="desc">El iframe envía la URL y la geometría al padre. El padre comprueba que la URL use HTTPS y tenga otro origen antes de superponer el reproductor.</desc>
   <defs>
     <style>
-      .bg{fill:#fff}
-      .frame{fill:#ffffff;stroke:#8a97a8;stroke-width:1.6}
-      .panel{fill:#f7f8fa;stroke:#8a97a8;stroke-width:1.4}
-      .lms{fill:#edf3f9;stroke:#234a73;stroke-width:1.7}
-      .risk{fill:#fbefee;stroke:#9d2f2c;stroke-width:1.8}
-      .safe{fill:#edf6f0;stroke:#2f6846;stroke-width:1.8}
-      .media{fill:#fff4e2;stroke:#9a5b16;stroke-width:1.8}
-      .ghost{fill:#f3f5f8;stroke:#8a97a8;stroke-width:1.4;stroke-dasharray:8 6}
-      .title{font-family:Georgia,'Times New Roman',serif;font-size:31px;font-weight:700;fill:#172033}
-      .subtitle{font-family:Arial,Helvetica,sans-serif;font-size:18px;fill:#536174}
-      .h{font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:700;fill:#172033}
-      .hSmall{font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;fill:#172033}
-      .text{font-family:Arial,Helvetica,sans-serif;font-size:18px;fill:#172033}
-      .small{font-family:Arial,Helvetica,sans-serif;font-size:15.5px;fill:#536174}
-      .mono{font-family:Menlo,Consolas,monospace;font-size:15px;fill:#172033}
-      .riskText{fill:#9d2f2c}
-      .safeText{fill:#2f6846}
-      .blueText{fill:#234a73}
-      .amberText{fill:#9a5b16}
-      .line{stroke:#8a97a8;stroke-width:2;fill:none}
-      .arrowBlue{stroke:#234a73;stroke-width:2.2;fill:none}
-      .arrowGreen{stroke:#2f6846;stroke-width:2.2;fill:none}
-      .arrowGray{stroke:#8a97a8;stroke-width:1.8;fill:none;stroke-dasharray:7 6}
-      .icon{fill:none;stroke:#172033;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-      .iconSafe{fill:none;stroke:#2f6846;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-      .iconRisk{fill:none;stroke:#9d2f2c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-      .pill{fill:#e8edf3;stroke:#c5ced8;stroke-width:1}
-      .pillText{font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;fill:#172033}
+      text{font:24px 'Times New Roman',serif;text-anchor:middle;fill:#181c21}
+      .heading{font-weight:bold;font-size:28px}
+      .actor{font-weight:bold;font-size:25px}
+      .code{font:20px Menlo,monospace}
+      .note{font-style:italic;fill:#334354}
+      path{fill:none;stroke:#20272f;stroke-width:2}
+      .guide{stroke:#89919a;stroke-width:1.4;stroke-dasharray:6 5}
+      .rule{stroke-width:1.3}
+      .flow{stroke:#1a3e6e;stroke-width:2.5;marker-end:url(#arrow)}
     </style>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#234a73"/></marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6846"/></marker>
-    <marker id="arrowGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97a8"/></marker>
+    <marker id="arrow" refX="10" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <polygon points="0,0 11,5 0,10" fill="#1a3e6e"/>
+    </marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="1200" height="620"/>
-  <text class="title" x="600" y="52" text-anchor="middle">Promoción de un vídeo cross-origin desde un sandbox opaco</text>
-
-  <rect class="frame" x="44" y="84" width="1112" height="468" rx="12"/>
-  <text class="hSmall blueText" x="72" y="122">Página autenticada del LMS</text>
-  <text class="small" x="72" y="148">origen https://lms</text>
-
-  <rect class="safe" x="82" y="184" width="422" height="300" rx="9"/>
-  <text class="hSmall safeText" x="106" y="220">Iframe de contenido</text>
-  <text class="small" x="106" y="248">sandbox sin allow-same-origin</text>
-  <text class="small" x="106" y="272">origen = null (opaco)</text>
-  <rect class="ghost" x="126" y="306" width="334" height="130" rx="8"/>
-  <circle cx="214" cy="371" r="28" fill="#c8d1dc"/>
-  <path d="M205 354L205 388L234 371Z" fill="#fff"/>
-  <text class="hSmall" x="310" y="352" text-anchor="middle">Hueco de vídeo externo</text>
-  <text class="small" x="310" y="382" text-anchor="middle">solo geometría</text>
-<text class="small" x="310" y="404" text-anchor="middle">el iframe opaco no puede cargar</text>
-<text class="small" x="310" y="426" text-anchor="middle">el reproductor cross-origin</text>
-
-  <rect class="lms" x="690" y="164" width="372" height="158" rx="9"/>
-  <text class="hSmall blueText" x="720" y="208">Relé del padre</text>
-  <text class="mono" x="720" y="234">exe_embed_relay.js</text>
-  <text class="small" x="720" y="264" text-anchor="start">fuera del sandbox</text>
-<text class="small" x="720" y="286" text-anchor="start">valida https y cross-origin</text>
-<text class="small" x="720" y="308" text-anchor="start">después promueve el embed</text>
-
-  <rect class="media" x="708" y="386" width="334" height="118" rx="9"/>
-  <circle cx="764" cy="445" r="27" fill="#9a5b16"/>
-  <path d="M755 428L755 462L784 445Z" fill="#fff"/>
-  <text class="hSmall amberText" x="818" y="428">Iframe del reproductor real</text>
-  <text class="small" x="818" y="458" text-anchor="start">youtube.com (cross-origin)</text>
-<text class="small" x="818" y="480" text-anchor="start">aislado del LMS por la SOP</text>
-
-  <path class="arrowGreen" d="M504 280C582 250 624 231 690 225" marker-end="url(#arrowGreen)"/>
-  <rect class="pill" x="510" y="219" width="152" height="34" rx="17"/>
-  <text class="pillText" x="586" y="241" text-anchor="middle">postMessage</text>
-  <text class="small" x="586" y="304" text-anchor="middle">URL del proveedor</text>
-<text class="small" x="586" y="325" text-anchor="middle">+ geometría</text>
-
-  <path class="arrowBlue" d="M876 322V386" marker-end="url(#arrowBlue)"/>
-  <text class="small blueText" x="897" y="360">promueve + superpone</text>
-
-  <path class="arrowGray" d="M700 456C620 490 520 484 460 426" marker-end="url(#arrowGray)"/>
-  <rect class="pill" x="502" y="462" width="164" height="34" rx="17"/><text class="pillText" x="584" y="484" text-anchor="middle">misma geometría</text>
-
-  <rect class="panel" x="72" y="568" width="1056" height="34" rx="7"/>
-  <text class="small" x="600" y="591" text-anchor="middle">El reproductor promovido es cross-origin: no puede leer el estado del LMS por la SOP.</text>
+  <rect width="100%" height="100%" fill="white"/>
+  <path d="M4 3H996 M4 362H996"/>
+  <text x="112" y="42" class="actor">Contenido</text>
+  <text x="500" y="42" class="actor">Relé del padre</text>
+  <text x="888" y="42" class="actor">Reproductor</text>
+  <text x="112" y="72" class="note">Origen opaco</text>
+  <text x="500" y="72" class="code">https://lms</text>
+  <text x="888" y="72" class="code">youtube.com</text>
+  <path class="rule" d="M4 90H996"/>
+  <path class="guide" d="M112 103V346 M500 103V346 M888 103V346"/>
+  <text x="306" y="133" class="code">postMessage</text>
+  <path class="flow" d="M112 149H499"/>
+  <text x="306" y="182" class="note">URL y geometría del hueco</text>
+  <path class="flow" d="M500 198H541V246H501"/>
+  <text x="715" y="214" class="actor">Comprueba HTTPS</text>
+  <text x="715" y="243" class="">y un origen distinto al LMS</text>
+  <text x="694" y="287" class="">Superpone el iframe</text>
+  <path class="flow" d="M500 301H887"/>
+  <text x="694" y="335" class="note">Misma posición y tamaño</text>
 </svg>
