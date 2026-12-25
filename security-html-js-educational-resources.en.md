@@ -348,21 +348,21 @@ All nine jobs attached YouTube and Vimeo frames to the host page. None of the 18
 
 Medians of the container's peaks, which include the browser and the test server, before → after. Rows use Chromium unless another browser is named, and n is the number of pairs.
 
-| Course and memory limit | n | Anonymous and shared (MiB) | Total with page cache (MiB) | Disk writes (MiB) | First page (ms) |
-|------------------------------|----|--------------------|------------------|----------------|--------------|
-| 57 pages, 2 GiB | 10 | 313 → 313 | 337 → 337 | 0 → 0 | 297 → 275 |
-| 50 MiB video, 2 GiB | 10 | 436 → 308 | 523 → 475 | 0 → 92 | 382 → 363 |
-| 200 MiB video, 2 GiB | 10 | 1033 → 321 | 1267 → 910 | 0 → 385 | 886 → 966 |
-| Four 50 MiB videos, 2 GiB | 5 | 978 → 348 | 1236 → 938 | 0 → 366 | 865 → 1338 |
-| 200 MiB compressed video, 2 GiB | 5 | 1034 → 1028 | 1266 → 1277 | 0 → 0 | 1361 → 855 |
-| 200 MiB video, 1 GiB | 5 | out of memory → 318 | out of memory → 911 | — → 523 | — → 857 |
-| 200 MiB video, 512 MiB | 5 | out of memory → 302 | out of memory → 512 | — → 586 | — → 1357 |
-| 50 MiB video, Firefox, 2 GiB | 5 | 779 → 518 | 893 → 719 | 52 → 52 | 496 → 286 |
-| 50 MiB video, WebKit, 2 GiB | 5 | 879 → 877 | 1005 → 984 | 0 → 0 | 1013 → 1003 |
+| Course and memory limit | n | Anonymous and shared (MiB) | Total with page cache (MiB) | Disk writes (MiB) |
+|------------------------------|----|--------------------|------------------|----------------|
+| 57 pages, 2 GiB | 10 | 313 → 313 | 337 → 337 | 0 → 0 |
+| 50 MiB video, 2 GiB | 10 | 436 → 308 | 523 → 475 | 0 → 92 |
+| 200 MiB video, 2 GiB | 10 | 1033 → 321 | 1267 → 910 | 0 → 385 |
+| Four 50 MiB videos, 2 GiB | 5 | 978 → 348 | 1236 → 938 | 0 → 366 |
+| 200 MiB compressed video, 2 GiB | 5 | 1034 → 1028 | 1266 → 1277 | 0 → 0 |
+| 200 MiB video, 1 GiB | 5 | out of memory → 318 | out of memory → 911 | — → 523 |
+| 200 MiB video, 512 MiB | 5 | out of memory → 302 | out of memory → 512 | — → 586 |
+| 50 MiB video, Firefox, 2 GiB | 5 | 779 → 518 | 893 → 719 | 52 → 52 |
+| 50 MiB video, WebKit, 2 GiB | 5 | 879 → 877 | 1005 → 984 | 0 → 0 |
 
-The gain depends on the browser and the content. With 1 GiB and with 512 MiB, the previous version ran out of memory in all ten runs with the 200 MiB video. The new one played it and allowed seeking in all ten. We measured no clear change in WebKit, and courses without large audio or video, or with compressed video, use the same memory. Chromium moves part of the cost to disk: with the 200 MiB video it writes 385 MiB of temporary files and offline copy. The first page took 70 ms longer in that case (median of the paired differences, 95% interval 1 to 434 ms) and 388 ms longer with four videos (31 to 607 ms). Smaller timing differences do not support a change. The courses are synthetic, except the one with 57 pages, and these figures do not describe the editor's preview, which does not open a ZIP.
+The gain depends on the browser and the content. With 1 GiB and with 512 MiB, the previous version ran out of memory in all ten runs with the 200 MiB video: with 512 MiB when opening the course, and with 1 GiB when reopening it, after having played it. The new one completed all ten. We measured no clear change in WebKit, and courses without large audio or video, or with compressed video, use the same memory. Chromium moves part of the cost to disk: it keeps a temporary copy of the video each time the course is opened. The test opens it twice and writes 385 MiB with the 200 MiB video. We do not compare the time to the first page, because after the first moments the timer only checked for it every 500 ms. The courses are synthetic, except the one with 57 pages, and these figures do not describe the editor's preview, which does not open a ZIP.
 
-**Reading a remote package in parts.** On a simulated network we tried reading only the HTTP ranges that were needed. With 80 ms of latency and 50 Mbit/s, if the 200 MiB video is on another page the first page drops from 40.6 to 0.9 s. Anyone who then opens the page with the video waits 40.1 s: the download moves to another moment and keeps its size. If the video is on the first page, reading in parts takes half a second longer. When the server delivers each file separately, as several integrations already do, the video of that second course starts after 0.6 s. Reading in parts remains a published prototype. It is not part of the drafts and has not been tested with real accounts.
+**Reading a remote package in parts.** On a simulated network we tried reading only the HTTP ranges that were needed. With 80 ms of latency and 50 Mbit/s, if the 200 MiB video is on another page the first page drops from 40.6 to 0.9 s. Anyone who then opens the page with the video waits 40.1 s: the download moves to another moment and keeps its size. If the video is on the first page, reading in parts may take up to about half a second longer, a difference the size of the measurement error. When the server delivers each file separately, as several integrations already do, the video of that second course starts after 0.6 s. Reading in parts remains a published prototype. It is not part of the drafts and has not been tested with real accounts.
 
 ### 6.3 Proposed mitigations (future work) {#sec-6-3}
 

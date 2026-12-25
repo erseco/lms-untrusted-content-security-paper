@@ -350,21 +350,21 @@ Los nueve trabajos crearon los marcos de YouTube y Vimeo en la página contenedo
 
 Medianas de los picos del contenedor, que incluye el navegador y el servidor de prueba, antes → después. Las filas usan Chromium salvo que se indique otro navegador y n es el número de parejas.
 
-| Curso y límite de memoria | n | Anónima y compartida (MiB) | Total con caché (MiB) | Escritura en disco (MiB) | Primera página (ms) |
-|------------------------------|----|--------------------|------------------|----------------|--------------|
-| 57 páginas, 2 GiB | 10 | 313 → 313 | 337 → 337 | 0 → 0 | 297 → 275 |
-| Vídeo de 50 MiB, 2 GiB | 10 | 436 → 308 | 523 → 475 | 0 → 92 | 382 → 363 |
-| Vídeo de 200 MiB, 2 GiB | 10 | 1033 → 321 | 1267 → 910 | 0 → 385 | 886 → 966 |
-| Cuatro vídeos de 50 MiB, 2 GiB | 5 | 978 → 348 | 1236 → 938 | 0 → 366 | 865 → 1338 |
-| Vídeo de 200 MiB comprimido, 2 GiB | 5 | 1034 → 1028 | 1266 → 1277 | 0 → 0 | 1361 → 855 |
-| Vídeo de 200 MiB, 1 GiB | 5 | sin memoria → 318 | sin memoria → 911 | — → 523 | — → 857 |
-| Vídeo de 200 MiB, 512 MiB | 5 | sin memoria → 302 | sin memoria → 512 | — → 586 | — → 1357 |
-| Vídeo de 50 MiB, Firefox, 2 GiB | 5 | 779 → 518 | 893 → 719 | 52 → 52 | 496 → 286 |
-| Vídeo de 50 MiB, WebKit, 2 GiB | 5 | 879 → 877 | 1005 → 984 | 0 → 0 | 1013 → 1003 |
+| Curso y límite de memoria | n | Anónima y compartida (MiB) | Total con caché (MiB) | Escritura en disco (MiB) |
+|------------------------------|----|--------------------|------------------|----------------|
+| 57 páginas, 2 GiB | 10 | 313 → 313 | 337 → 337 | 0 → 0 |
+| Vídeo de 50 MiB, 2 GiB | 10 | 436 → 308 | 523 → 475 | 0 → 92 |
+| Vídeo de 200 MiB, 2 GiB | 10 | 1033 → 321 | 1267 → 910 | 0 → 385 |
+| Cuatro vídeos de 50 MiB, 2 GiB | 5 | 978 → 348 | 1236 → 938 | 0 → 366 |
+| Vídeo de 200 MiB comprimido, 2 GiB | 5 | 1034 → 1028 | 1266 → 1277 | 0 → 0 |
+| Vídeo de 200 MiB, 1 GiB | 5 | sin memoria → 318 | sin memoria → 911 | — → 523 |
+| Vídeo de 200 MiB, 512 MiB | 5 | sin memoria → 302 | sin memoria → 512 | — → 586 |
+| Vídeo de 50 MiB, Firefox, 2 GiB | 5 | 779 → 518 | 893 → 719 | 52 → 52 |
+| Vídeo de 50 MiB, WebKit, 2 GiB | 5 | 879 → 877 | 1005 → 984 | 0 → 0 |
 
-La mejora depende del navegador y del contenido. Con 1 GiB y con 512 MiB, la versión anterior agotó la memoria en las diez ejecuciones con el vídeo de 200 MiB. La nueva lo reprodujo y permitió saltar en las diez. En WebKit no medimos un cambio claro, y los cursos sin audio ni vídeo grandes, o con el vídeo comprimido, consumen lo mismo. Chromium traslada parte del coste al disco: con el vídeo de 200 MiB escribe 385 MiB de archivos temporales y copia para uso sin conexión. La primera página tardó 70 ms más en ese caso (mediana de las diferencias por parejas, con un intervalo del 95 % de 1 a 434 ms) y 388 ms más con cuatro vídeos (de 31 a 607 ms). Los tiempos con diferencias menores no permiten afirmar un cambio. Los cursos son sintéticos, salvo el de 57 páginas, y estas cifras no describen la vista previa del editor, que no abre un ZIP.
+La mejora depende del navegador y del contenido. Con 1 GiB y con 512 MiB, la versión anterior agotó la memoria en las diez ejecuciones con el vídeo de 200 MiB: con 512 MiB al abrir el curso, y con 1 GiB al reabrirlo, después de haberlo reproducido. La nueva completó las diez. En WebKit no medimos un cambio claro, y los cursos sin audio ni vídeo grandes, o con el vídeo comprimido, consumen lo mismo. Chromium traslada parte del coste al disco: guarda una copia temporal del vídeo cada vez que se abre el curso. La prueba lo abre dos veces y con el vídeo de 200 MiB escribe 385 MiB. No comparamos el tiempo hasta la primera página, porque el cronómetro solo la comprobaba cada 500 ms una vez pasados los primeros instantes. Los cursos son sintéticos, salvo el de 57 páginas, y estas cifras no describen la vista previa del editor, que no abre un ZIP.
 
-**Lectura remota por partes.** En una red simulada probamos a leer del paquete solo los rangos HTTP necesarios. Con 80 ms de latencia y 50 Mbit/s, si el vídeo de 200 MiB está en otra página la portada baja de 40,6 a 0,9 s. Quien abre después la página del vídeo espera entonces 40,1 s: la descarga cambia de momento, no de tamaño. Si el vídeo está en la portada, la lectura por partes tarda medio segundo más. Cuando el servidor entrega cada archivo por separado, como ya hacen varias integraciones, el vídeo de ese segundo curso empieza a los 0,6 s. La lectura por partes queda como prototipo publicado, sin incorporarla a los borradores ni probarla con cuentas reales.
+**Lectura remota por partes.** En una red simulada probamos a leer del paquete solo los rangos HTTP necesarios. Con 80 ms de latencia y 50 Mbit/s, si el vídeo de 200 MiB está en otra página la portada baja de 40,6 a 0,9 s. Quien abre después la página del vídeo espera entonces 40,1 s: la descarga cambia de momento, no de tamaño. Si el vídeo está en la portada, la lectura por partes puede tardar hasta alrededor de medio segundo más, una diferencia del tamaño del error de medida. Cuando el servidor entrega cada archivo por separado, como ya hacen varias integraciones, el vídeo de ese segundo curso empieza a los 0,6 s. La lectura por partes queda como prototipo publicado, sin incorporarla a los borradores ni probarla con cuentas reales.
 
 ### 6.3 Mitigaciones propuestas (trabajo futuro) {#sec-6-3}
 
