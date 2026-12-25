@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1544" width="900" height="1544" font-family="system-ui,sans-serif" font-size="12" role="img" aria-label="Time to the first page"><rect width="900" height="1544" fill="#fff"/>
+<text x="16" y="26" font-size="16" font-weight="600" fill="#191919">Time to the first page</text>
+<rect x="16" y="42" width="12" height="12" rx="2" fill="#257de0"/><text x="33" y="52" fill="#555">Before</text>
+<rect x="92" y="42" width="12" height="12" rx="2" fill="#f47230"/><text x="109" y="52" fill="#555">After</text>
+<text x="16" y="70" fill="#555">Median and interquartile range, ms. Less is better.</text>
+<line x1="270.0" x2="270.0" y1="78" y2="1516" stroke="#e6e6e6"/><text x="270.0" y="1532" text-anchor="middle" fill="#555">0</text>
+<line x1="380.0" x2="380.0" y1="78" y2="1516" stroke="#e6e6e6"/><text x="380.0" y="1532" text-anchor="middle" fill="#555">500</text>
+<line x1="490.0" x2="490.0" y1="78" y2="1516" stroke="#e6e6e6"/><text x="490.0" y="1532" text-anchor="middle" fill="#555">1,000</text>
+<line x1="600.0" x2="600.0" y1="78" y2="1516" stroke="#e6e6e6"/><text x="600.0" y="1532" text-anchor="middle" fill="#555">1,500</text>
+<line x1="710.0" x2="710.0" y1="78" y2="1516" stroke="#e6e6e6"/><text x="710.0" y="1532" text-anchor="middle" fill="#555">2,000</text>
+<line x1="820.0" x2="820.0" y1="78" y2="1516" stroke="#e6e6e6"/><text x="820.0" y="1532" text-anchor="middle" fill="#555">2,500</text>
+<text x="260" y="104.0" text-anchor="end" fill="#191919">Minimal</text>
+<path d="M270 84h14.0q4 0 4 4v7q0 4 -4 4h-14.0z" fill="#257de0"/><line x1="284.0" x2="291.4" y1="91.5" y2="91.5" stroke="#191919" stroke-width="1.5"/><text x="298.4" y="96" fill="#191919">82</text>
+<path d="M270 101h11.6q4 0 4 4v7q0 4 -4 4h-11.6z" fill="#f47230"/><line x1="285.0" x2="286.6" y1="108.5" y2="108.5" stroke="#191919" stroke-width="1.5"/><text x="293.6" y="113" fill="#191919">71</text>
+<text x="260" y="150.0" text-anchor="end" fill="#191919">57 pages</text>
+<path d="M270 130h61.4q4 0 4 4v7q0 4 -4 4h-61.4z" fill="#257de0"/><line x1="332.4" x2="348.1" y1="137.5" y2="137.5" stroke="#191919" stroke-width="1.5"/><text x="355.1" y="142" fill="#191919">297</text>
+<path d="M270 147h56.5q4 0 4 4v7q0 4 -4 4h-56.5z" fill="#f47230"/><line x1="329.6" x2="334.8" y1="154.5" y2="154.5" stroke="#191919" stroke-width="1.5"/><text x="341.8" y="159" fill="#191919">275</text>
+<text x="260" y="196.0" text-anchor="end" fill="#191919">600 SCORM files</text>
+<path d="M270 176h15.0q4 0 4 4v7q0 4 -4 4h-15.0z" fill="#257de0"/><line x1="284.6" x2="293.6" y1="183.5" y2="183.5" stroke="#191919" stroke-width="1.5"/><text x="300.6" y="188" fill="#191919">86</text>
+<path d="M270 193h11.9q4 0 4 4v7q0 4 -4 4h-11.9z" fill="#f47230"/><line x1="282.7" x2="286.1" y1="200.5" y2="200.5" stroke="#191919" stroke-width="1.5"/><text x="293.1" y="205" fill="#191919">72</text>
+<text x="260" y="242.0" text-anchor="end" fill="#191919">1,000 images</text>
+<path d="M270 222h38.6q4 0 4 4v7q0 4 -4 4h-38.6z" fill="#257de0"/><line x1="307.8" x2="312.7" y1="229.5" y2="229.5" stroke="#191919" stroke-width="1.5"/><text x="319.7" y="234" fill="#191919">194</text>
+<path d="M270 239h50.7q4 0 4 4v7q0 4 -4 4h-50.7z" fill="#f47230"/><line x1="316.4" x2="333.6" y1="246.5" y2="246.5" stroke="#191919" stroke-width="1.5"/><text x="340.6" y="251" fill="#191919">249</text>
+<text x="260" y="288.0" text-anchor="end" fill="#191919">4,000 images</text>
+<path d="M270 268h126.6q4 0 4 4v7q0 4 -4 4h-126.6z" fill="#257de0"/><line x1="397.2" x2="423.2" y1="275.5" y2="275.5" stroke="#191919" stroke-width="1.5"/><text x="430.2" y="280" fill="#191919">594</text>
+<path d="M270 285h115.6q4 0 4 4v7q0 4 -4 4h-115.6z" fill="#f47230"/><line x1="376.9" x2="397.1" y1="292.5" y2="292.5" stroke="#191919" stroke-width="1.5"/><text x="404.1" y="297" fill="#191919">544</text>
+<text x="260" y="334.0" text-anchor="end" fill="#191919">Gallery of 1,000</text>
+<path d="M270 314h151.5q4 0 4 4v7q0 4 -4 4h-151.5z" fill="#257de0"/><line x1="422.1" x2="441.1" y1="321.5" y2="321.5" stroke="#191919" stroke-width="1.5"/><text x="448.1" y="326" fill="#191919">707</text>
+<path d="M270 331h159.6q4 0 4 4v7q0 4 -4 4h-159.6z" fill="#f47230"/><line x1="430.3" x2="438.4" y1="338.5" y2="338.5" stroke="#191919" stroke-width="1.5"/><text x="445.4" y="343" fill="#191919">744</text>
+<text x="260" y="380.0" text-anchor="end" fill="#191919">50 MiB PDF</text>
+<path d="M270 360h48.1q4 0 4 4v7q0 4 -4 4h-48.1z" fill="#257de0"/><line x1="320.9" x2="324.7" y1="367.5" y2="367.5" stroke="#191919" stroke-width="1.5"/><text x="331.7" y="372" fill="#191919">237</text>
+<path d="M270 377h51.2q4 0 4 4v7q0 4 -4 4h-51.2z" fill="#f47230"/><line x1="322.5" x2="336.3" y1="384.5" y2="384.5" stroke="#191919" stroke-width="1.5"/><text x="343.3" y="389" fill="#191919">251</text>
+<text x="260" y="426.0" text-anchor="end" fill="#191919">100 MiB audio</text>
+<path d="M270 406h183.2q4 0 4 4v7q0 4 -4 4h-183.2z" fill="#257de0"/><line x1="457.1" x2="460.2" y1="413.5" y2="413.5" stroke="#191919" stroke-width="1.5"/><text x="467.2" y="418" fill="#191919">851</text>
+<path d="M270 423h184.3q4 0 4 4v7q0 4 -4 4h-184.3z" fill="#f47230"/><line x1="456.8" x2="460.7" y1="430.5" y2="430.5" stroke="#191919" stroke-width="1.5"/><text x="467.7" y="435" fill="#191919">856</text>
+<text x="260" y="472.0" text-anchor="end" fill="#191919">10 MiB video</text>
+<path d="M270 452h23.5q4 0 4 4v7q0 4 -4 4h-23.5z" fill="#257de0"/><line x1="295.6" x2="302.9" y1="459.5" y2="459.5" stroke="#191919" stroke-width="1.5"/><text x="309.9" y="464" fill="#191919">125</text>
+<path d="M270 469h31.2q4 0 4 4v7q0 4 -4 4h-31.2z" fill="#f47230"/><line x1="304.9" x2="305.3" y1="476.5" y2="476.5" stroke="#191919" stroke-width="1.5"/><text x="312.3" y="481" fill="#191919">160</text>
+<text x="260" y="518.0" text-anchor="end" fill="#191919">50 MiB video</text>
+<path d="M270 498h80.0q4 0 4 4v7q0 4 -4 4h-80.0z" fill="#257de0"/><line x1="347.5" x2="440.6" y1="505.5" y2="505.5" stroke="#191919" stroke-width="1.5"/><text x="447.6" y="510" fill="#191919">382</text>
+<path d="M270 515h75.9q4 0 4 4v7q0 4 -4 4h-75.9z" fill="#f47230"/><line x1="348.0" x2="353.3" y1="522.5" y2="522.5" stroke="#191919" stroke-width="1.5"/><text x="360.3" y="527" fill="#191919">363</text>
+<text x="260" y="564.0" text-anchor="end" fill="#191919">100 MiB video</text>
+<path d="M270 544h182.8q4 0 4 4v7q0 4 -4 4h-182.8z" fill="#257de0"/><line x1="453.7" x2="457.4" y1="551.5" y2="551.5" stroke="#191919" stroke-width="1.5"/><text x="464.4" y="556" fill="#191919">849</text>
+<path d="M270 561h182.8q4 0 4 4v7q0 4 -4 4h-182.8z" fill="#f47230"/><line x1="456.6" x2="458.8" y1="568.5" y2="568.5" stroke="#191919" stroke-width="1.5"/><text x="465.8" y="573" fill="#191919">849</text>
+<text x="260" y="610.0" text-anchor="end" fill="#191919">200 MiB video</text>
+<path d="M270 590h190.8q4 0 4 4v7q0 4 -4 4h-190.8z" fill="#257de0"/><line x1="460.9" x2="479.4" y1="597.5" y2="597.5" stroke="#191919" stroke-width="1.5"/><text x="486.4" y="602" fill="#191919">886</text>
+<path d="M270 607h208.5q4 0 4 4v7q0 4 -4 4h-208.5z" fill="#f47230"/><line x1="479.8" x2="577.0" y1="614.5" y2="614.5" stroke="#191919" stroke-width="1.5"/><text x="584.0" y="619" fill="#191919">966</text>
+<text x="260" y="656.0" text-anchor="end" fill="#191919">Four 50 MiB videos</text>
+<path d="M270 636h186.3q4 0 4 4v7q0 4 -4 4h-186.3z" fill="#257de0"/><line x1="460.0" x2="478.9" y1="643.5" y2="643.5" stroke="#191919" stroke-width="1.5"/><text x="485.9" y="648" fill="#191919">865</text>
+<path d="M270 653h290.2q4 0 4 4v7q0 4 -4 4h-290.2z" fill="#f47230"/><line x1="487.1" x2="577.2" y1="660.5" y2="660.5" stroke="#191919" stroke-width="1.5"/><text x="584.2" y="665" fill="#191919">1,338</text>
+<text x="260" y="702.0" text-anchor="end" fill="#191919">200 MiB compressed video</text>
+<path d="M270 682h295.5q4 0 4 4v7q0 4 -4 4h-295.5z" fill="#257de0"/><line x1="480.1" x2="582.0" y1="689.5" y2="689.5" stroke="#191919" stroke-width="1.5"/><text x="589.0" y="694" fill="#191919">1,361</text>
+<path d="M270 699h184.2q4 0 4 4v7q0 4 -4 4h-184.2z" fill="#f47230"/><line x1="453.2" x2="464.0" y1="706.5" y2="706.5" stroke="#191919" stroke-width="1.5"/><text x="471.0" y="711" fill="#191919">855</text>
+<text x="260" y="748.0" text-anchor="end" fill="#191919">200 MiB video, not used</text>
+<path d="M270 728h191.1q4 0 4 4v7q0 4 -4 4h-191.1z" fill="#257de0"/><line x1="459.2" x2="465.4" y1="735.5" y2="735.5" stroke="#191919" stroke-width="1.5"/><text x="472.4" y="740" fill="#191919">887</text>
+<path d="M270 745h183.9q4 0 4 4v7q0 4 -4 4h-183.9z" fill="#f47230"/><line x1="457.2" x2="458.2" y1="752.5" y2="752.5" stroke="#191919" stroke-width="1.5"/><text x="465.2" y="757" fill="#191919">854</text>
+<text x="260" y="794.0" text-anchor="end" fill="#191919">200 MiB video, from an address</text>
+<path d="M270 774h472.6q4 0 4 4v7q0 4 -4 4h-472.6z" fill="#257de0"/><line x1="736.8" x2="760.4" y1="781.5" y2="781.5" stroke="#191919" stroke-width="1.5"/><text x="767.4" y="786" fill="#191919">2,166</text>
+<path d="M270 791h411.0q4 0 4 4v7q0 4 -4 4h-411.0z" fill="#f47230"/><line x1="664.8" x2="729.4" y1="798.5" y2="798.5" stroke="#191919" stroke-width="1.5"/><text x="736.4" y="803" fill="#191919">1,886</text>
+<text x="260" y="840.0" text-anchor="end" fill="#191919">200 MiB video, 1 GiB</text>
+<text x="276" y="832" fill="#191919">✕ out of memory (0/5)</text>
+<path d="M270 837h184.5q4 0 4 4v7q0 4 -4 4h-184.5z" fill="#f47230"/><line x1="457.4" x2="461.8" y1="844.5" y2="844.5" stroke="#191919" stroke-width="1.5"/><text x="468.8" y="849" fill="#191919">857</text>
+<text x="260" y="886.0" text-anchor="end" fill="#191919">57 pages, 512 MiB</text>
+<path d="M270 866h47.1q4 0 4 4v7q0 4 -4 4h-47.1z" fill="#257de0"/><line x1="319.5" x2="326.6" y1="873.5" y2="873.5" stroke="#191919" stroke-width="1.5"/><text x="333.6" y="878" fill="#191919">232</text>
+<path d="M270 883h52.7q4 0 4 4v7q0 4 -4 4h-52.7z" fill="#f47230"/><line x1="324.1" x2="335.8" y1="890.5" y2="890.5" stroke="#191919" stroke-width="1.5"/><text x="342.8" y="895" fill="#191919">258</text>
+<text x="260" y="932.0" text-anchor="end" fill="#191919">50 MiB video, 512 MiB</text>
+<path d="M270 912h54.2q4 0 4 4v7q0 4 -4 4h-54.2z" fill="#257de0"/><line x1="326.3" x2="463.8" y1="919.5" y2="919.5" stroke="#191919" stroke-width="1.5"/><text x="470.8" y="924" fill="#191919">265</text>
+<path d="M270 929h73.4q4 0 4 4v7q0 4 -4 4h-73.4z" fill="#f47230"/><line x1="320.6" x2="347.7" y1="936.5" y2="936.5" stroke="#191919" stroke-width="1.5"/><text x="354.7" y="941" fill="#191919">352</text>
+<text x="260" y="978.0" text-anchor="end" fill="#191919">200 MiB video, 512 MiB</text>
+<text x="276" y="970" fill="#191919">✕ out of memory (0/5)</text>
+<path d="M270 975h294.6q4 0 4 4v7q0 4 -4 4h-294.6z" fill="#f47230"/><line x1="481.9" x2="573.3" y1="982.5" y2="982.5" stroke="#191919" stroke-width="1.5"/><text x="580.3" y="987" fill="#191919">1,357</text>
+<text x="260" y="1024.0" text-anchor="end" fill="#191919">57 pages, Firefox</text>
+<path d="M270 1004h65.5q4 0 4 4v7q0 4 -4 4h-65.5z" fill="#257de0"/><line x1="334.2" x2="348.4" y1="1011.5" y2="1011.5" stroke="#191919" stroke-width="1.5"/><text x="355.4" y="1016" fill="#191919">316</text>
+<path d="M270 1021h78.4q4 0 4 4v7q0 4 -4 4h-78.4z" fill="#f47230"/><line x1="337.9" x2="375.1" y1="1028.5" y2="1028.5" stroke="#191919" stroke-width="1.5"/><text x="382.1" y="1033" fill="#191919">374</text>
+<text x="260" y="1070.0" text-anchor="end" fill="#191919">1,000 images, Firefox</text>
+<path d="M270 1050h73.8q4 0 4 4v7q0 4 -4 4h-73.8z" fill="#257de0"/><line x1="343.7" x2="348.7" y1="1057.5" y2="1057.5" stroke="#191919" stroke-width="1.5"/><text x="355.7" y="1062" fill="#191919">354</text>
+<path d="M270 1067h73.4q4 0 4 4v7q0 4 -4 4h-73.4z" fill="#f47230"/><line x1="337.1" x2="349.0" y1="1074.5" y2="1074.5" stroke="#191919" stroke-width="1.5"/><text x="356.0" y="1079" fill="#191919">352</text>
+<text x="260" y="1116.0" text-anchor="end" fill="#191919">100 MiB audio, Firefox</text>
+<path d="M270 1096h184.6q4 0 4 4v7q0 4 -4 4h-184.6z" fill="#257de0"/><line x1="458.4" x2="490.7" y1="1103.5" y2="1103.5" stroke="#191919" stroke-width="1.5"/><text x="497.7" y="1108" fill="#191919">857</text>
+<path d="M270 1113h204.4q4 0 4 4v7q0 4 -4 4h-204.4z" fill="#f47230"/><line x1="474.5" x2="481.4" y1="1120.5" y2="1120.5" stroke="#191919" stroke-width="1.5"/><text x="488.4" y="1125" fill="#191919">947</text>
+<text x="260" y="1162.0" text-anchor="end" fill="#191919">50 MiB video, Firefox</text>
+<path d="M270 1142h105.1q4 0 4 4v7q0 4 -4 4h-105.1z" fill="#257de0"/><line x1="374.5" x2="419.1" y1="1149.5" y2="1149.5" stroke="#191919" stroke-width="1.5"/><text x="426.1" y="1154" fill="#191919">496</text>
+<path d="M270 1159h58.8q4 0 4 4v7q0 4 -4 4h-58.8z" fill="#f47230"/><line x1="332.0" x2="338.0" y1="1166.5" y2="1166.5" stroke="#191919" stroke-width="1.5"/><text x="345.0" y="1171" fill="#191919">286</text>
+<text x="260" y="1208.0" text-anchor="end" fill="#191919">57 pages, WebKit</text>
+<path d="M270 1188h106.4q4 0 4 4v7q0 4 -4 4h-106.4z" fill="#257de0"/><line x1="366.2" x2="381.3" y1="1195.5" y2="1195.5" stroke="#191919" stroke-width="1.5"/><text x="388.3" y="1200" fill="#191919">502</text>
+<path d="M270 1205h109.3q4 0 4 4v7q0 4 -4 4h-109.3z" fill="#f47230"/><line x1="382.1" x2="394.7" y1="1212.5" y2="1212.5" stroke="#191919" stroke-width="1.5"/><text x="401.7" y="1217" fill="#191919">515</text>
+<text x="260" y="1254.0" text-anchor="end" fill="#191919">1,000 images, WebKit</text>
+<path d="M270 1234h62.5q4 0 4 4v7q0 4 -4 4h-62.5z" fill="#257de0"/><line x1="336.3" x2="351.9" y1="1241.5" y2="1241.5" stroke="#191919" stroke-width="1.5"/><text x="358.9" y="1246" fill="#191919">302</text>
+<path d="M270 1251h89.5q4 0 4 4v7q0 4 -4 4h-89.5z" fill="#f47230"/><line x1="360.8" x2="371.3" y1="1258.5" y2="1258.5" stroke="#191919" stroke-width="1.5"/><text x="378.3" y="1263" fill="#191919">425</text>
+<text x="260" y="1300.0" text-anchor="end" fill="#191919">100 MiB audio, WebKit</text>
+<path d="M270 1280h290.4q4 0 4 4v7q0 4 -4 4h-290.4z" fill="#257de0"/><line x1="533.1" x2="621.9" y1="1287.5" y2="1287.5" stroke="#191919" stroke-width="1.5"/><text x="628.9" y="1292" fill="#191919">1,338</text>
+<path d="M270 1297h279.0q4 0 4 4v7q0 4 -4 4h-279.0z" fill="#f47230"/><line x1="512.1" x2="563.2" y1="1304.5" y2="1304.5" stroke="#191919" stroke-width="1.5"/><text x="570.2" y="1309" fill="#191919">1,286</text>
+<text x="260" y="1346.0" text-anchor="end" fill="#191919">50 MiB video, WebKit</text>
+<path d="M270 1326h218.8q4 0 4 4v7q0 4 -4 4h-218.8z" fill="#257de0"/><line x1="489.7" x2="503.9" y1="1333.5" y2="1333.5" stroke="#191919" stroke-width="1.5"/><text x="510.9" y="1338" fill="#191919">1,013</text>
+<path d="M270 1343h216.6q4 0 4 4v7q0 4 -4 4h-216.6z" fill="#f47230"/><line x1="465.8" x2="500.4" y1="1350.5" y2="1350.5" stroke="#191919" stroke-width="1.5"/><text x="507.4" y="1355" fill="#191919">1,003</text>
+<text x="260" y="1392.0" text-anchor="end" fill="#191919">57 pages, by HTTP</text>
+<path d="M270 1372h51.7q4 0 4 4v7q0 4 -4 4h-51.7z" fill="#257de0"/><line x1="324.4" x2="327.8" y1="1379.5" y2="1379.5" stroke="#191919" stroke-width="1.5"/><text x="334.8" y="1384" fill="#191919">253</text>
+<path d="M270 1389h58.8q4 0 4 4v7q0 4 -4 4h-58.8z" fill="#f47230"/><line x1="330.0" x2="338.1" y1="1396.5" y2="1396.5" stroke="#191919" stroke-width="1.5"/><text x="345.1" y="1401" fill="#191919">285</text>
+<text x="260" y="1438.0" text-anchor="end" fill="#191919">50 MiB video, by HTTP</text>
+<path d="M270 1418h118.4q4 0 4 4v7q0 4 -4 4h-118.4z" fill="#257de0"/><line x1="388.1" x2="392.5" y1="1425.5" y2="1425.5" stroke="#191919" stroke-width="1.5"/><text x="399.5" y="1430" fill="#191919">556</text>
+<path d="M270 1435h82.4q4 0 4 4v7q0 4 -4 4h-82.4z" fill="#f47230"/><line x1="350.8" x2="363.8" y1="1442.5" y2="1442.5" stroke="#191919" stroke-width="1.5"/><text x="370.8" y="1447" fill="#191919">392</text>
+<text x="260" y="1484.0" text-anchor="end" fill="#191919">200 MiB video, by HTTP</text>
+<path d="M270 1464h391.5q4 0 4 4v7q0 4 -4 4h-391.5z" fill="#257de0"/><line x1="653.1" x2="674.8" y1="1471.5" y2="1471.5" stroke="#191919" stroke-width="1.5"/><text x="681.8" y="1476" fill="#191919">1,798</text>
+<path d="M270 1481h329.3q4 0 4 4v7q0 4 -4 4h-329.3z" fill="#f47230"/><line x1="596.5" x2="612.3" y1="1488.5" y2="1488.5" stroke="#191919" stroke-width="1.5"/><text x="619.3" y="1493" fill="#191919">1,515</text>
+</svg>

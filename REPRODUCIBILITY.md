@@ -373,3 +373,17 @@ commits, los trabajos de navegador y el criterio de reproducción de la sección
 Los registros proceden de los borradores de las integraciones. Las pruebas del lector
 utilizan una página local y consultan a los proveedores de vídeo en directo. El resultado
 de esos servicios puede cambiar entre ejecuciones.
+
+### Coste de abrir un paquete
+
+El [banco de pruebas del lector](benchmarks/elpx-package-reader/README.md) repite las medidas de
+memoria, disco y tiempo de la sección 6.2.3. Necesita Docker, git, Python 3 y make:
+
+```bash
+make -C benchmarks/elpx-package-reader verify                  # recalcula las tablas publicadas
+make -C benchmarks/elpx-package-reader setup benchmark-smoke   # comprobación corta
+make -C benchmarks/elpx-package-reader fixtures benchmark      # medición completa
+```
+
+Los tiempos cambian con el equipo. Las tablas publicadas salen de los datos de
+`results/2026-12-25/raw/`, que no se modifican.

@@ -1,0 +1,86 @@
+{
+ "course57.elpx": {
+  "bytes": 4531664,
+  "sha256": "4607437e40bc21e04adb86f96290f9209985a08301782b0ec0ea5d6327874064"
+ },
+ "four50-all.elpx": {
+  "bytes": 231244454,
+  "sha256": "fbffac511c3bb1cf5eb228dbae4e03590edbd43c44f1a6bcc62a3b44c01819c4"
+ },
+ "four50-one.elpx": {
+  "bytes": 231244438,
+  "sha256": "a1b70c441fcbd0bd56b158bac3d1205389f6a3967d53dc57153301caad5d83fb"
+ },
+ "gallery1000.elpx": {
+  "bytes": 12557750,
+  "sha256": "27c2eb4ca98797658ddd196427fa305e01a94640f5a7a97933aa3d5bbc212b6a"
+ },
+ "images1000-deflate.elpx": {
+  "bytes": 12560347,
+  "sha256": "b7cff263e1e27afe87ae4b0e4e0d30d13f8f775a3dbc1b046c5316e30b682c00"
+ },
+ "images1000.elpx": {
+  "bytes": 12555347,
+  "sha256": "7a59db03f00d6af58b5bc19c183fd71c496da4aac6e1796e4b606224ae639c50"
+ },
+ "images4000-deflate.elpx": {
+  "bytes": 50237347,
+  "sha256": "eec293d06beca1cd9af85b249f4a83f581824d86d0312a806c99f0fdb9a2e711"
+ },
+ "images4000.elpx": {
+  "bytes": 50217347,
+  "sha256": "03a4c90b5bc25e527e6c39104df95df9249f22ab6488a1da721e98e58dfb5425"
+ },
+ "minimal.elpx": {
+  "bytes": 1093,
+  "sha256": "3bd6f50346ef39c38794b54f74f159ccc34d22de2fe6a9cf1e4053dc79bb8f1f"
+ },
+ "unused200-deflate.elpx": {
+  "bytes": 207403853,
+  "sha256": "eff3325bfe5a0e82ce03d1a8874d7eddeeeef1ae836252893b7a57b6e4cc0572"
+ },
+ "unused200.elpx": {
+  "bytes": 208116291,
+  "sha256": "19c83ba623c7a7ad57bd55a427da9f94966b4ce46ad8719665d210d458baf08f"
+ },
+ "video10-deflate.elpx": {
+  "bytes": 11525043,
+  "sha256": "8931b7fea93a44ce60de88138395e71c941c60bb5d596ce859ca30b827aa58ba"
+ },
+ "video10.elpx": {
+  "bytes": 11564431,
+  "sha256": "da9152d9e6dcb65dee3519d67bf0c460396a0ea60abb60c037d0dc2a4fa2483d"
+ },
+ "video100-deflate.elpx": {
+  "bytes": 103703368,
+  "sha256": "8b7e1afdfb90fa3b28aae06ccc641d281b8dd0b0f41ed9ade2f8b8287b252af0"
+ },
+ "video100.elpx": {
+  "bytes": 104059439,
+  "sha256": "3ef94bec2ed2826de213e002bf6bec25a5b313632b4cbdf7f6bb4827bee65929"
+ },
+ "video1024.elpx": {
+  "bytes": 1075257023,
+  "sha256": "6fffb1fd484e428fb635795b193df0805cb75d8902fd60603707ab0176586b9a"
+ },
+ "video200-deflate.elpx": {
+  "bytes": 207403885,
+  "sha256": "7f4120c62a7575da6bff53f95e420e7014532e61d59a4e37860a3c0c80b06fa7"
+ },
+ "video200.elpx": {
+  "bytes": 208116323,
+  "sha256": "ee32b61ba034f06ecd1589dadf9a5e373816895c7a90dd2a1ca73c0bb089a75f"
+ },
+ "video50-deflate.elpx": {
+  "bytes": 57613928,
+  "sha256": "5bdea8908eb3f96854a8a1f0ff74167bf63a1cf2072a0f7e9945c706571d7a84"
+ },
+ "video50.elpx": {
+  "bytes": 57811935,
+  "sha256": "18c5223101d7ac7c3be46a2257195d2eac3877d32335472f497cc8034f1b6b1a"
+ },
+ "video500.elpx": {
+  "bytes": 520286975,
+  "sha256": "2b386e4dc53d13c2028325728363660b356cd8415b189f035797582a0dc3a549"
+ }
+}

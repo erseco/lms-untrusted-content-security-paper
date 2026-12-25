@@ -1,0 +1,74 @@
+{
+ "audio100.elpx": {
+  "bytes": 104858899,
+  "sha256": "b130a6c2edef77e5de24b5be7b9a6adf54f21d8fae17f20f93ec79b2638dfd8f"
+ },
+ "course57.elpx": {
+  "bytes": 4531664,
+  "sha256": "4607437e40bc21e04adb86f96290f9209985a08301782b0ec0ea5d6327874064"
+ },
+ "four50.elpx": {
+  "bytes": 213045737,
+  "sha256": "b56cb11b4824098f5811c6042b80c6508e0c6c11aac832ad069c1b88d2528df2"
+ },
+ "gallery1000.elpx": {
+  "bytes": 12557750,
+  "sha256": "27c2eb4ca98797658ddd196427fa305e01a94640f5a7a97933aa3d5bbc212b6a"
+ },
+ "images1000.elpx": {
+  "bytes": 12555347,
+  "sha256": "7a59db03f00d6af58b5bc19c183fd71c496da4aac6e1796e4b606224ae639c50"
+ },
+ "images4000.elpx": {
+  "bytes": 50217347,
+  "sha256": "03a4c90b5bc25e527e6c39104df95df9249f22ab6488a1da721e98e58dfb5425"
+ },
+ "later200.elpx": {
+  "bytes": 207123655,
+  "sha256": "8448dde42cde214c43c8e653841bac1c9002d5fa41f336ba0f941325324c295a"
+ },
+ "minimal.elpx": {
+  "bytes": 1093,
+  "sha256": "3bd6f50346ef39c38794b54f74f159ccc34d22de2fe6a9cf1e4053dc79bb8f1f"
+ },
+ "pdf50.elpx": {
+  "bytes": 52430415,
+  "sha256": "0d0d296478dfb4ffffd41e99a941065a7c34df8ca82490256ca52a0f63d40f23"
+ },
+ "scorm.elpx": {
+  "bytes": 94703,
+  "sha256": "6927f41a55135b61f664557af63aef611057ca08042eb049e98dfdf0e47d21a4"
+ },
+ "unused200.elpx": {
+  "bytes": 207123612,
+  "sha256": "63d1d452a7f44af7854290b9f3eea1b6b38254aa8273baa267b3ae33827c8c62"
+ },
+ "video10.elpx": {
+  "bytes": 11838015,
+  "sha256": "ee036966536e17fb50f9802c3cf6a258d3885848da1d41913fba5603eb80e9ef"
+ },
+ "video100.elpx": {
+  "bytes": 106521967,
+  "sha256": "096db73f255c9de768f5d67fa142004d09ff69c692e84e27232786fb9cf0b316"
+ },
+ "video1024.elpx": {
+  "bytes": 1071114614,
+  "sha256": "833b37aa4a03cf118347dac8845492ffe2906c63eb890ac430efaf57027529e4"
+ },
+ "video200-deflate.elpx": {
+  "bytes": 207113237,
+  "sha256": "cbdb465e6466c4f175e345755446752117f1ee609ab78f08747827b515e08ff7"
+ },
+ "video200.elpx": {
+  "bytes": 207123644,
+  "sha256": "805d424d4951c774b3a3b332fcdf45dd29cf9f9493ae715af9ddd359f42d4bf2"
+ },
+ "video50.elpx": {
+  "bytes": 53262250,
+  "sha256": "595a6f4fb5a0b644559c010e730a5308862349b85a083f2071d63c6c03e1870c"
+ },
+ "video500.elpx": {
+  "bytes": 526681946,
+  "sha256": "c7ffb52c73fdf3a25621a4674f1d127dad7cc12ca96e59365663697f2cdb9a03"
+ }
+}

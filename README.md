@@ -28,6 +28,7 @@ eXeLearning). Incluye el artículo (ES + EN), una matriz comparativa con citas `
 | [`seguridad-html-js-recursos-educativos.md`](seguridad-html-js-recursos-educativos.md) | **Artículo** (español, estructura IMRyD) |
 | [`security-html-js-educational-resources.en.md`](security-html-js-educational-resources.en.md) | Versión en inglés |
 | [Visores de origen opaco](evidencias/visores-opacos.md) | Seguimiento del 21 de diciembre de 2026 con las revisiones, pruebas del lector y límites de la evidencia (§6.2.3) |
+| [Coste del lector de paquetes](benchmarks/elpx-package-reader/README.md) | Banco de pruebas, datos originales y resultados de memoria, disco, tiempo y lectura remota del visor compartido (§6.2.3) |
 | [`matriz-seguridad.md`](matriz-seguridad.md) | Matriz comparativa por plataforma (citas `archivo:línea`) + mitigaciones |
 | [`anexos-tecnicos.md`](anexos-tecnicos.md) | Anexos: metodología, sonda *censurada*, resultados por plataforma/navegador |
 | `references.bib` + `ieee.csl` | Referencias (BibTeX) + estilo IEEE |
