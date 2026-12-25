@@ -1,146 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-  <title id="title">(a) Same origin: no isolation / (b) Opaque origin: isolated</title>
-  <desc id="desc">Untrusted content executes inside the platform origin. The sandbox creates a separate, opaque execution origin.</desc>
-  
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc">
+  <title id="title">Same origin / Opaque origin</title>
+  <desc id="desc">A same-origin iframe can read the DOM and session key. An opaque origin blocks the read and allows SCORM tracking through validated messages.</desc>
   <defs>
     <style>
-      .bg{fill:#fff}
-      .frame{fill:#ffffff;stroke:#8a97a8;stroke-width:1.6}
-      .panel{fill:#f7f8fa;stroke:#8a97a8;stroke-width:1.4}
-      .lms{fill:#edf3f9;stroke:#234a73;stroke-width:1.7}
-      .risk{fill:#fbefee;stroke:#9d2f2c;stroke-width:1.8}
-      .safe{fill:#edf6f0;stroke:#2f6846;stroke-width:1.8}
-      .media{fill:#fff4e2;stroke:#9a5b16;stroke-width:1.8}
-      .ghost{fill:#f3f5f8;stroke:#8a97a8;stroke-width:1.4;stroke-dasharray:8 6}
-      .title{font-family:Georgia,'Times New Roman',serif;font-size:31px;font-weight:700;fill:#172033}
-      .subtitle{font-family:Arial,Helvetica,sans-serif;font-size:18px;fill:#536174}
-      .h{font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:700;fill:#172033}
-      .hSmall{font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;fill:#172033}
-      .text{font-family:Arial,Helvetica,sans-serif;font-size:18px;fill:#172033}
-      .small{font-family:Arial,Helvetica,sans-serif;font-size:15.5px;fill:#536174}
-      .mono{font-family:Menlo,Consolas,monospace;font-size:15px;fill:#172033}
-      .riskText{fill:#9d2f2c}
-      .safeText{fill:#2f6846}
-      .blueText{fill:#234a73}
-      .amberText{fill:#9a5b16}
-      .line{stroke:#8a97a8;stroke-width:2;fill:none}
-      .arrowBlue{stroke:#234a73;stroke-width:2.2;fill:none}
-      .arrowGreen{stroke:#2f6846;stroke-width:2.2;fill:none}
-      .arrowGray{stroke:#8a97a8;stroke-width:1.8;fill:none;stroke-dasharray:7 6}
-      .icon{fill:none;stroke:#172033;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-      .iconSafe{fill:none;stroke:#2f6846;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-      .iconRisk{fill:none;stroke:#9d2f2c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-      .pill{fill:#e8edf3;stroke:#c5ced8;stroke-width:1}
-      .pillText{font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;fill:#172033}
+      text{font:24px 'Times New Roman',serif;text-anchor:middle;fill:#181c21}
+      .heading{font-weight:bold;font-size:28px}
+      .actor{font-weight:bold;font-size:25px}
+      .code{font:20px Menlo,monospace}
+      .note{font-style:italic;fill:#334354}
+      path{fill:none;stroke:#20272f;stroke-width:2}
+      .guide{stroke:#89919a;stroke-width:1.4;stroke-dasharray:6 5}
+      .rule{stroke-width:1.3}
+      .flow{stroke:#1a3e6e;stroke-width:2.5;marker-end:url(#arrow)}
     </style>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#234a73"/></marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6846"/></marker>
-    <marker id="arrowGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97a8"/></marker>
+    <marker id="arrow" refX="10" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <polygon points="0,0 11,5 0,10" fill="#1a3e6e"/>
+    </marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="1600" height="900"/>
-
-  <text class="title" x="400" y="54" text-anchor="middle">(a) Same origin: no isolation</text>
-  <text class="subtitle" x="400" y="84" text-anchor="middle">Untrusted content executes inside the platform origin</text>
-  <text class="title" x="1200" y="54" text-anchor="middle">(b) Opaque origin: isolated</text>
-  <text class="subtitle" x="1200" y="84" text-anchor="middle">The sandbox creates a separate, opaque execution origin</text>
-
-  <rect class="panel" x="48" y="116" width="704" height="568" rx="10"/>
-  <rect class="panel" x="848" y="116" width="704" height="568" rx="10"/>
-  <text class="hSmall blueText" x="400" y="153" text-anchor="middle">LMS / platform · origin https://lms</text>
-  <text class="hSmall blueText" x="1200" y="153" text-anchor="middle">LMS / platform · origin https://lms</text>
-
-  <rect class="lms" x="84" y="190" width="292" height="420" rx="8"/>
-  <text class="h" x="230" y="230" text-anchor="middle">Platform state</text>
-  
-    <g transform="translate(116 258)">
-      <circle class="icon" cx="20" cy="14" r="10"/><path class="icon" d="M3 48C7 28 33 28 37 48"/>
-      <text class="text" x="58" y="15" text-anchor="start">Authenticated</text>
-<text class="text" x="58" y="40" text-anchor="start">user</text>
-    </g>
-  
-    <g transform="translate(114 338)">
-      <ellipse class="icon" cx="20" cy="11" rx="17" ry="7"/><path class="icon" d="M3 11V45C3 54 37 54 37 45V11"/><path class="icon" d="M3 28C3 37 37 37 37 28"/>
-      <text class="text" x="58" y="15" text-anchor="start">Session</text>
-<text class="text" x="58" y="40" text-anchor="start">cookies</text>
-    </g>
-  
-    <g transform="translate(116 424)">
-      <path class="icon" d="M7 4H30L42 16V50H7Z"/><path class="icon" d="M30 4V17H42"/><path class="icon" d="M15 27H34M15 36H34"/>
-      <text class="text" x="58" y="15" text-anchor="start">DOM, forms</text>
-<text class="text" x="58" y="40" text-anchor="start">sesskey</text>
-    </g>
-  
-    <g transform="translate(112 512)">
-      <circle class="icon" cx="17" cy="17" r="12"/><path class="icon" d="M27 27L48 48M40 40L33 47M48 48L41 55"/>
-      <text class="text" x="58" y="15" text-anchor="start">APIs</text>
-<text class="text" x="58" y="40" text-anchor="start">and data</text>
-    </g>
-
-  <rect class="risk" x="520" y="214" width="196" height="246" rx="8"/>
-  <text class="hSmall riskText" x="618" y="250" text-anchor="middle">Embedded content</text>
-  <text class="h" x="618" y="292" text-anchor="middle">&lt;iframe&gt;</text>
-  <text class="small" x="618" y="322" text-anchor="middle">same origin</text>
-  <text class="h riskText" x="618" y="388" text-anchor="middle" font-size="42">&lt;/&gt;</text>
-  <text class="text" x="618" y="425" text-anchor="middle">Author JavaScript</text>
-  <path class="arrowBlue" d="M376 338H520" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-  <text class="hSmall riskText" x="398" y="510">Full access</text>
-  <text class="text" x="398" y="542" text-anchor="start">- reads DOM, cookies and sesskey</text>
-<text class="text" x="398" y="573" text-anchor="start">- forges authenticated requests</text>
-
-  <rect class="risk" x="48" y="720" width="704" height="116" rx="9"/>
-  <g transform="translate(88 744)"><path class="iconRisk" d="M33 4L64 62H2Z"/><path class="iconRisk" d="M33 22V42"/><circle fill="#9d2f2c" cx="33" cy="52" r="3.3"/></g>
-  <text class="hSmall" x="176" y="765">Result: content acts as part of the platform.</text>
-  <text class="text" x="176" y="799">High impact when the content is untrusted.</text>
-
-  <rect class="lms" x="884" y="190" width="292" height="420" rx="8"/>
-  <text class="h" x="1030" y="230" text-anchor="middle">Platform state</text>
-  
-    <g transform="translate(916 258)">
-      <circle class="icon" cx="20" cy="14" r="10"/><path class="icon" d="M3 48C7 28 33 28 37 48"/>
-      <text class="text" x="58" y="15" text-anchor="start">Authenticated</text>
-<text class="text" x="58" y="40" text-anchor="start">user</text>
-    </g>
-  
-    <g transform="translate(914 338)">
-      <ellipse class="icon" cx="20" cy="11" rx="17" ry="7"/><path class="icon" d="M3 11V45C3 54 37 54 37 45V11"/><path class="icon" d="M3 28C3 37 37 37 37 28"/>
-      <text class="text" x="58" y="15" text-anchor="start">Session</text>
-<text class="text" x="58" y="40" text-anchor="start">cookies</text>
-    </g>
-  
-    <g transform="translate(916 424)">
-      <path class="icon" d="M7 4H30L42 16V50H7Z"/><path class="icon" d="M30 4V17H42"/><path class="icon" d="M15 27H34M15 36H34"/>
-      <text class="text" x="58" y="15" text-anchor="start">DOM, forms</text>
-<text class="text" x="58" y="40" text-anchor="start">sesskey</text>
-    </g>
-  
-    <g transform="translate(912 512)">
-      <circle class="icon" cx="17" cy="17" r="12"/><path class="icon" d="M27 27L48 48M40 40L33 47M48 48L41 55"/>
-      <text class="text" x="58" y="15" text-anchor="start">APIs</text>
-<text class="text" x="58" y="40" text-anchor="start">and data</text>
-    </g>
-
-  <rect class="safe" x="1300" y="214" width="216" height="246" rx="8"/>
-  <text class="hSmall safeText" x="1408" y="250" text-anchor="middle">Embedded content</text>
-  <text class="h" x="1408" y="292" text-anchor="middle">&lt;iframe sandbox&gt;</text>
-  <text class="small" x="1408" y="322" text-anchor="middle">opaque origin</text>
-  <text class="h safeText" x="1408" y="388" text-anchor="middle" font-size="42">&lt;/&gt;</text>
-  <text class="text" x="1408" y="425" text-anchor="middle">Author JavaScript</text>
-
-  <path class="arrowGreen" d="M1176 338H1300" stroke-dasharray="9 8" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
-  <text class="hSmall safeText" x="1237" y="286" text-anchor="middle">postMessage</text>
-  <text class="small safeText" x="1237" y="310" text-anchor="middle">(validated)</text>
-  <g transform="translate(1216 374)"><path class="iconSafe" d="M22 3L42 12V33C42 50 30 61 22 66C14 61 2 50 2 33V12Z"/><path class="iconSafe" d="M13 34L20 42L33 25"/></g>
-  <text class="hSmall safeText" x="1198" y="510">Restricted channel</text>
-  <text class="text" x="1198" y="542" text-anchor="start">- no DOM, cookie or API access</text>
-<text class="text" x="1198" y="573" text-anchor="start">- only validated messages</text>
-
-  <rect class="safe" x="960" y="620" width="512" height="58" rx="8"/>
-  <text class="mono" x="984" y="643">CSP boundary: object-src 'none'; base-uri 'none';</text>
-  <text class="mono" x="984" y="665">sandbox</text>
-
-  <rect class="safe" x="848" y="720" width="704" height="116" rx="9"/>
-  <g transform="translate(888 740)"><path class="iconSafe" d="M34 4L66 17V48C66 71 46 84 34 90C22 84 2 71 2 48V17Z"/><path class="iconSafe" d="M21 48L31 58L49 34"/></g>
-  <text class="hSmall" x="988" y="765">Result: content remains isolated from the platform.</text>
-  <text class="text" x="988" y="799" text-anchor="start">Interactivity and SCORM tracking stay available</text>
-<text class="text" x="988" y="825" text-anchor="start">through the bridge.</text>
+  <rect width="100%" height="100%" fill="white"/>
+  <path d="M4 3H996 M4 377H996"/>
+  <g transform="translate(0 0)">
+    <text x="240" y="42" class="heading">(a) Same origin</text>
+    <path class="rule" d="M4 60H476"/>
+    <text x="74" y="98" class="actor">iframe</text>
+    <text x="406" y="98" class="actor">LMS</text>
+    <text x="74" y="126" class="code">https://lms</text>
+    <text x="406" y="126" class="code">https://lms</text>
+    <path class="guide" d="M74 140V367 M406 140V367"/>
+    <text x="240" y="176" class="">Read parent DOM</text>
+    <path class="flow" d="M74 193H405"/>
+    <text x="240" y="229" class="code">M.cfg.sesskey</text>
+    <text x="240" y="294" class="">API call</text>
+    <path class="flow" d="M74 311H405"/>
+    <text x="240" y="347" class="note">Direct SCORM tracking</text>
+  </g>
+  <g transform="translate(520 0)">
+    <text x="240" y="42" class="heading">(b) Opaque origin</text>
+    <path class="rule" d="M4 60H476"/>
+    <text x="74" y="98" class="actor">iframe</text>
+    <text x="406" y="98" class="actor">LMS</text>
+    <text x="74" y="126" class="code">null</text>
+    <text x="406" y="126" class="code">https://lms</text>
+    <path class="guide" d="M74 140V367 M406 140V367"/>
+    <text x="240" y="176" class="">Read parent DOM</text>
+    <path d="M74 193H382 M374 185L390 201 M374 201L390 185"/>
+    <text x="240" y="229" class="code">SecurityError</text>
+    <text x="240" y="294" class="code">postMessage</text>
+    <path class="flow" d="M74 311H405"/>
+    <text x="240" y="347" class="note">Validated SCORM bridge</text>
+  </g>
 </svg>
