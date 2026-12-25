@@ -62,6 +62,7 @@ Las categorías se solapan y no se suman. La escritura en disco sale de `io.stat
 ## Límites
 
 - El equipo es un Apple M5 con otros contenedores en marcha. Los tiempos varían bastante más que la memoria.
+- El cronómetro comprueba la página a los 20, 70, 170 y 270 ms y después cada 500 ms. Por eso las diferencias de tiempo de menos de medio segundo entre versiones o estrategias no son concluyentes, aunque su intervalo no toque el cero.
 - Los navegadores son los de Playwright en Linux ARM64. WebKit no equivale a Safari, y no se han usado móviles ni Chromebook.
 - Los cursos sintéticos aíslan un factor. No representan la frecuencia de cada tipo de curso.
 - La vista previa del editor parte de archivos en memoria y no usa este lector de ZIP. Estas cifras no dicen nada de su consumo.
@@ -70,7 +71,7 @@ Las categorías se solapan y no se suman. La escritura en disco sale de `io.stat
 
 ## Resultados en breve
 
-**Memoria.** Con un vídeo de 200 MiB sin comprimir, el pico de memoria anónima y compartida baja en Chromium de 1033 a 321 MiB, y el total del contenedor de 1267 a 911 MiB. A cambio se escriben 385 MiB en disco. Con 1 GiB o menos, la versión anterior no podía abrirlo. Firefox mejora con audio y vídeo. En WebKit no hay un cambio claro. Los cursos sin medios grandes consumen lo mismo.
+**Memoria.** Con un vídeo de 200 MiB sin comprimir, el pico de memoria anónima y compartida baja en Chromium de 1033 a 321 MiB, y el total del contenedor de 1267 a 911 MiB. A cambio, Chromium guarda en disco una copia temporal del vídeo cada vez que se abre: 385 MiB en este recorrido, que lo abre dos veces. Con 512 MiB la versión anterior se quedaba sin memoria al abrirlo, y con 1 GiB al reabrirlo. Firefox mejora con audio y vídeo. En WebKit no hay un cambio claro. Los cursos sin medios grandes consumen lo mismo.
 
 **Memoria retenida.** Tras 120 cambios de página en el curso de 57 páginas y una recogida de basura forzada, la memoria se estabiliza en torno a 450 MiB en las dos versiones. Entre recogidas sube más: al recorrer el curso entero se midieron picos de 1,2 GiB. Con 40 cursos seguidos crece unos 3 MiB por curso, también en las dos. El cambio no lo causa ni lo corrige (`raw/retention.jsonl`).
 
@@ -89,10 +90,10 @@ Las categorías se solapan y no se suman. La escritura en disco sale de `io.stat
 | | Rangos agrupados | 0,9 | 41,1 | 40,1 |
 | | El servidor entrega cada archivo | 0,3 | 0,8 | 0,4 |
 
-Los rangos ahorran lo que no se llega a ver. No permiten empezar un vídeo antes de descargarlo ni saltar dentro de él sin tenerlo entero, porque el curso vive en un origen opaco y solo recibe objetos `Blob` completos. Para eso el servidor tiene que entregar cada archivo en su propia dirección. La regla de usar rangos solo desde 20 MiB evita la pérdida en los cursos pequeños y conserva la ganancia cuando el vídeo está en otra página, pero añade medio segundo si está en la portada.
+Los rangos ahorran lo que no se llega a ver. No permiten empezar un vídeo antes de descargarlo ni saltar dentro de él sin tenerlo entero, porque el curso vive en un origen opaco y solo recibe objetos `Blob` completos. Para eso el servidor tiene que entregar cada archivo en su propia dirección. La regla de usar rangos solo desde 20 MiB evita la pérdida en los cursos pequeños y conserva la ganancia cuando el vídeo está en otra página, pero puede añadir hasta alrededor de medio segundo si está en la portada, una diferencia del tamaño del error de medida.
 
 Decisión: no se incorpora a ningún borrador. El mejor candidato es Google Drive, y falta comprobar allí una respuesta parcial con una cuenta real, la caducidad de la sesión entre páginas y cuántos cursos reales tienen medios grandes fuera de la portada. La [matriz de aplicabilidad](remote/applicability.md) (en inglés) detalla cada plataforma y separa lo documentado de lo observado.
 
 ## Licencias
 
-El código es MIT, como el resto del repositorio. El corpus y los visores (AGPL-3.0) se descargan y no se redistribuyen aquí.
+El código es MIT, como el resto del repositorio, salvo `prototypes/`, que contiene fragmentos del lector de eXeLearning y es AGPL-3.0. El corpus y los visores (AGPL-3.0) se descargan y no se redistribuyen aquí.
