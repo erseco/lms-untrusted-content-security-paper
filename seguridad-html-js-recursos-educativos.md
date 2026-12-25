@@ -354,9 +354,9 @@ Medianas de los picos del contenedor, que incluye el navegador y el servidor de 
 |------------------------------|----|--------------------|------------------|----------------|--------------|
 | 57 páginas, 2 GiB | 10 | 313 → 313 | 337 → 337 | 0 → 0 | 297 → 275 |
 | Vídeo de 50 MiB, 2 GiB | 10 | 436 → 308 | 523 → 475 | 0 → 92 | 382 → 363 |
-| Vídeo de 200 MiB, 2 GiB | 10 | 1033 → 321 | 1267 → 911 | 0 → 385 | 886 → 966 |
-| Cuatro vídeos de 50 MiB, 2 GiB | 5 | 978 → 348 | 1236 → 939 | 0 → 366 | 865 → 1338 |
-| Vídeo de 200 MiB comprimido, 2 GiB | 5 | 1034 → 1029 | 1266 → 1277 | 0 → 0 | 1361 → 855 |
+| Vídeo de 200 MiB, 2 GiB | 10 | 1033 → 321 | 1267 → 910 | 0 → 385 | 886 → 966 |
+| Cuatro vídeos de 50 MiB, 2 GiB | 5 | 978 → 348 | 1236 → 938 | 0 → 366 | 865 → 1338 |
+| Vídeo de 200 MiB comprimido, 2 GiB | 5 | 1034 → 1028 | 1266 → 1277 | 0 → 0 | 1361 → 855 |
 | Vídeo de 200 MiB, 1 GiB | 5 | sin memoria → 318 | sin memoria → 911 | — → 523 | — → 857 |
 | Vídeo de 200 MiB, 512 MiB | 5 | sin memoria → 302 | sin memoria → 512 | — → 586 | — → 1357 |
 | Vídeo de 50 MiB, Firefox, 2 GiB | 5 | 779 → 518 | 893 → 719 | 52 → 52 | 496 → 286 |

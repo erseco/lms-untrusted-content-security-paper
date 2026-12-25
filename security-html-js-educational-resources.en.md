@@ -352,9 +352,9 @@ Medians of the container's peaks, which include the browser and the test server,
 |------------------------------|----|--------------------|------------------|----------------|--------------|
 | 57 pages, 2 GiB | 10 | 313 → 313 | 337 → 337 | 0 → 0 | 297 → 275 |
 | 50 MiB video, 2 GiB | 10 | 436 → 308 | 523 → 475 | 0 → 92 | 382 → 363 |
-| 200 MiB video, 2 GiB | 10 | 1033 → 321 | 1267 → 911 | 0 → 385 | 886 → 966 |
-| Four 50 MiB videos, 2 GiB | 5 | 978 → 348 | 1236 → 939 | 0 → 366 | 865 → 1338 |
-| 200 MiB compressed video, 2 GiB | 5 | 1034 → 1029 | 1266 → 1277 | 0 → 0 | 1361 → 855 |
+| 200 MiB video, 2 GiB | 10 | 1033 → 321 | 1267 → 910 | 0 → 385 | 886 → 966 |
+| Four 50 MiB videos, 2 GiB | 5 | 978 → 348 | 1236 → 938 | 0 → 366 | 865 → 1338 |
+| 200 MiB compressed video, 2 GiB | 5 | 1034 → 1028 | 1266 → 1277 | 0 → 0 | 1361 → 855 |
 | 200 MiB video, 1 GiB | 5 | out of memory → 318 | out of memory → 911 | — → 523 | — → 857 |
 | 200 MiB video, 512 MiB | 5 | out of memory → 302 | out of memory → 512 | — → 586 | — → 1357 |
 | 50 MiB video, Firefox, 2 GiB | 5 | 779 → 518 | 893 → 719 | 52 → 52 | 496 → 286 |
