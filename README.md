@@ -6,7 +6,11 @@
 [![Artifacts reproducible](https://img.shields.io/badge/artifacts-reproducible-orange.svg)](REPRODUCIBILITY.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--3817--1317-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-3817-1317)
 
-![Mismo origen (legacy): el JS de autor escapa de la «jaula» del iframe y lee el sesskey y el DOM del LMS. Modo seguro (origen opaco + puente postMessage validado): el JS queda contenido y solo dialoga por un canal validado.](figures/iframe-cage.png)
+![Con el mismo origen, el iframe puede leer el DOM del LMS y la clave de sesión. Con origen opaco, la lectura falla y el seguimiento SCORM continúa por un puente validado.](figures/secure-mode-architecture.es.svg)
+
+*Figura 1. Con el mismo origen, el iframe puede leer el DOM del padre y `M.cfg.sesskey`. Con origen opaco,
+la lectura lanza `SecurityError`. El padre conserva el `sesskey` y valida cada mensaje SCORM de
+`postMessage` mediante la identidad de la ventana, un nonce y una lista cerrada de acciones.*
 
 **Aislamiento de JavaScript no confiable en recursos educativos.** Sistematización (SoK) y evaluación de seguridad —con artefactos reproducibles y evidencias empíricas documentadas— sobre el riesgo de **ejecutar HTML/JavaScript de
 autor dentro de la sesión autenticada de un LMS/CMS** (Moodle, WordPress, Omeka S; SCORM, H5P,
@@ -74,12 +78,6 @@ El PDF se genera en `pdf/` y el DOCX en `docx/`; ambos son artefactos locales no
 **Seguimiento de eXeLearning.** La sección 6.2.3 recoge el trabajo posterior en el editor, eXeViewer y once integraciones. El [inventario](evidencias/visores-opacos.md) separa las pruebas del lector de las validaciones dentro de cada plataforma. Las mediciones originales mantienen sus versiones de referencia.
 
 ## Diagrama
-
-![Mismo origen (legacy) frente al modo seguro de origen opaco](figures/secure-mode-architecture.es.svg)
-
-*Figura 1. Mismo origen (legacy): el iframe lee `M.cfg.sesskey` y el DOM padre. Modo seguro (origen
-opaco): el acceso al padre lanza `SecurityError`; el *tracking* SCORM viaja por un puente `postMessage`
-validado (identidad de ventana + nonce + lista cerrada de acciones), con el `sesskey` confinado en el padre.*
 
 ![Superposición mediada por el padre para vídeos externos en modo seguro](figures/embed-overlay.es.svg)
 
